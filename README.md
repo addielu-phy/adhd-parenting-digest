@@ -26,6 +26,8 @@ git push origin main
 - 總覽：https://addielu-phy.github.io/adhd-parenting-digest/
 - 當日：https://addielu-phy.github.io/adhd-parenting-digest/YYYY-MM-DD/
 
+總覽頁由 `build.py` 依 `data/*.json` 自動產生，會列出全部期數（新的在前）。頁面上有最新一期的導讀、主題篩選、搜尋，以及「今晚只試一件事」速查。新增一天的 JSON 並重新建置後，該日會自動出現在總覽裡，不必另外改頁面。
+
 ## 資料格式 `data/YYYY-MM-DD.json`
 
 ```json
@@ -54,6 +56,7 @@ git push origin main
 | `date` | 是 | `YYYY-MM-DD`，必須與檔名相同 |
 | `summary` | 是 | 本期導讀，也會出現在總覽卡片 |
 | `tonight_one_thing` | 是 | 「今晚只試一件事」 |
+| `tags` | 否 | 主題標籤。省略則只使用自動標籤；有填則與自動標籤合併 |
 | `items` | 是 | 當日精選，通常 3 到 5 則 |
 | `items[].title` | 是 | 標題 |
 | `items[].source` | 是 | 來源行 |
@@ -64,6 +67,8 @@ git push origin main
 | `items[].link` | 是 | 原文網址 |
 
 頁面上的中文日期（例如「2026 年 11 月 14 日（六）」）由 `build.py` 依 `date` 自動產生。
+
+選填欄位 `tags` 是主題標籤陣列，例如 `["手機/3C", "溝通"]`。不必每天手動填：`build.py` 會依本期導讀和各則標題自動標上主題（如 手機/3C、情緒、溝通、讀書方法、動機、會考、睡眠、時間感、運動、家長自我照顧）。若有 `tags`，會和自動標籤合併；自動清單裡沒有的標籤也會一併顯示，並出現在總覽的篩選列。
 
 ## 注意事項
 

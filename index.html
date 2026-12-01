@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ADHD 青少年親子精選</title>
-<meta name="description" content="每日為家長篩選有參考價值的研究、衛教與實務文章。">
+<title>ADHD 青少年親子精選・總覽</title>
+<meta name="description" content="每日為家長篩選有參考價值的研究、衛教與實務文章。每期都有一句主題，以及一件今晚就可以試的小事。">
 <meta name="theme-color" content="#FBF6EE">
 <meta name="color-scheme" content="light">
-<meta property="og:title" content="ADHD 青少年親子精選">
-<meta property="og:description" content="每日為家長篩選有參考價值的研究、衛教與實務文章。">
-<meta property="og:type" content="article">
+<meta property="og:title" content="ADHD 青少年親子精選・總覽">
+<meta property="og:description" content="每日為家長篩選有參考價值的研究、衛教與實務文章。每期都有一句主題，以及一件今晚就可以試的小事。">
+<meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:url" content="https://addielu-phy.github.io/adhd-parenting-digest/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="ADHD 青少年親子精選">
-<meta name="twitter:description" content="每日為家長篩選有參考價值的研究、衛教與實務文章。">
+<meta name="twitter:title" content="ADHD 青少年親子精選・總覽">
+<meta name="twitter:description" content="每日為家長篩選有參考價值的研究、衛教與實務文章。每期都有一句主題，以及一件今晚就可以試的小事。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
@@ -70,6 +70,7 @@ a:focus-visible {
   margin: 0 auto;
   padding: 28px 0 72px;
 }
+.wrap-index { width: min(740px, calc(100% - 40px)); }
 
 .topbar {
   height: 6px;
@@ -78,6 +79,19 @@ a:focus-visible {
   top: 0;
   z-index: 10;
 }
+
+.crumb {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.crumb a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.crumb a:hover { color: var(--terracotta); }
+.crumb span { margin: 0 0.45em; opacity: 0.7; }
 
 .kicker {
   display: block;
@@ -248,7 +262,7 @@ a:focus-visible {
 }
 
 .summary { margin: 0; overflow-wrap: break-word; text-wrap: pretty; }
-.tonight p, .try p, .limit, .issue-card h2 { text-wrap: pretty; }
+.tonight p, .try p, .limit, .issue-card h2, .hero h2 { text-wrap: pretty; }
 
 .try {
   margin: 16px 0 0;
@@ -297,7 +311,203 @@ a:focus-visible {
 .site-footer p { margin: 0 0 8px; }
 .site-footer a { font-weight: 600; }
 
-/* Index */
+/* ---------- Index / 總覽 ---------- */
+.stat {
+  margin: -12px auto 28px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.hero {
+  display: block;
+  background: var(--tonight-bg);
+  border: 1px solid rgba(180, 81, 42, 0.18);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px 22px 22px;
+  margin-bottom: 28px;
+  text-decoration: none;
+  color: inherit;
+}
+.hero:hover { color: inherit; }
+@media (hover: hover) {
+  .hero { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .hero:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(80, 50, 20, 0.11);
+  }
+}
+.hero-badge {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: #FFFDF8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.hero .when {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--terracotta-dark);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 0.92rem;
+}
+.hero h2 {
+  margin: 0 0 14px;
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  font-size: clamp(1.2rem, 4.6vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.55;
+}
+.hero-tonight {
+  margin: 0 0 16px;
+  padding: 14px 16px 15px;
+  border-radius: 14px;
+  background: rgba(255, 252, 247, 0.72);
+  border-left: 3px solid var(--terracotta);
+}
+.hero-tonight p {
+  margin: 0;
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.75;
+}
+.hero-foot,
+.card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.item-count {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.hero .cta,
+.issue-card .cta {
+  color: var(--terracotta-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.toolbar {
+  margin: 8px 0 22px;
+}
+.search {
+  display: block;
+  position: relative;
+  margin-bottom: 14px;
+}
+.search svg {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 18px 10px 44px;
+  border: 1px solid rgba(90, 60, 30, 0.16);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  box-shadow: 0 4px 14px rgba(80, 50, 20, 0.04);
+}
+.search input::placeholder { color: #9A8B7C; }
+.search input:focus {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+  border-color: transparent;
+}
+
+.tag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid rgba(180, 81, 42, 0.22);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--terracotta-dark);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.tag-btn:hover { border-color: var(--terracotta); }
+.tag-btn.is-active {
+  background: var(--terracotta);
+  color: #FFFDF8;
+  border-color: var(--terracotta);
+}
+.tag-btn:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(180, 81, 42, 0.10);
+  color: var(--terracotta-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+.hero .tag { background: rgba(142, 58, 22, 0.12); }
+
+.archive-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin: 8px 0 14px;
+}
+.archive-head h2 {
+  margin: 0;
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.result-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
 .issue-list { display: grid; gap: 16px; }
 .issue-card {
   display: block;
@@ -326,26 +536,97 @@ a:focus-visible {
   font-size: 0.92rem;
 }
 .issue-card h2 {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   line-height: 1.55;
 }
-.issue-card .cta {
-  color: var(--terracotta-dark);
-  font-weight: 700;
-  font-size: 0.92rem;
+.issue-tonight {
+  margin: 0 0 14px;
+  padding: 12px 14px 13px;
+  border-radius: 14px;
+  background: var(--try-bg);
+  border-left: 3px solid var(--terracotta);
 }
+.issue-tonight p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
 .empty {
   text-align: center;
   color: var(--muted);
+  padding: 12px 8px 8px;
+}
+.empty[hidden],
+.hero[hidden],
+.issue-card[hidden],
+.quick-ref[hidden],
+.quick-ref li[hidden] { display: none; }
+
+.quick-ref {
+  margin-top: 40px;
+  padding-top: 8px;
+}
+.quick-ref h2 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.quick-lead {
+  margin: 0 auto 18px;
+  max-width: 28em;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.quick-ref ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.quick-ref li a {
+  display: grid;
+  grid-template-columns: 7.6em 1fr;
+  gap: 12px 16px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  align-items: start;
+}
+.quick-ref li a:hover { color: inherit; background: rgba(255, 252, 247, 0.7); }
+.quick-ref time {
+  color: var(--terracotta);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+  padding-top: 0.15em;
+}
+.quick-ref .ref-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .quick-ref li a {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
 }
 
 @media (min-width: 720px) {
   .wrap { padding: 44px 0 88px; }
   body { font-size: 18px; }
-  .card, .tonight, .issue-card { padding: 28px 28px 26px; }
+  .card, .tonight, .issue-card, .hero { padding: 28px 28px 26px; }
   .card h2 { font-size: 1.4rem; }
 }
 </style>
@@ -353,109 +634,479 @@ a:focus-visible {
 
 <body>
   <div class="topbar" aria-hidden="true"></div>
-  <main class="wrap">
+  <main class="wrap wrap-index">
     <header>
       <span class="kicker">ADHD 青少年親子精選</span>
       <div class="rule" aria-hidden="true"><span></span></div>
       <h1 class="issue-date">每日精選總覽</h1>
-      <p class="lede">每日為家長篩選有參考價值的研究、衛教與實務文章。</p>
+      <p class="lede">每日為家長篩選有參考價值的研究、衛教與實務文章。每期都有一句主題，以及一件今晚就可以試的小事。</p>
     </header>
-    <div class="issue-list">
-<a class="issue-card" href="2026-12-01/">
+    <p class="stat">目前已有 18 期，最新一期是 12 月 1 日（二）。</p>
+<a class="hero" id="latest" href="2026-12-01/" aria-labelledby="hero-title">
+  <span class="hero-badge">最新一期</span>
+  <span class="when">2026 年 12 月 1 日（二）</span>
+  <h2 id="hero-title">今天 5 則都在談「看不見的壓力」：離會考還有半年，有 ADHD 特質的孩子嘴上說「還好」，心裡可能比我們以為的更緊繃；大人先穩住自己、少追問分數，孩子才有空間說出來，也才有力氣準備。</h2>
+  <div class="hero-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚只做一件事：不問進度、不問分數，只輕輕說一句「最近考試多，累的話可以跟我說，我都在」，說完就去做自己的事，不追問、不等他回答。</p>
+  </div>
+  <div class="tags"><span class="tag">情緒</span><span class="tag">溝通</span><span class="tag">會考</span><span class="tag">家長自我照顧</span></div>
+  <div class="hero-foot">
+    <span class="item-count">5 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
+</a>
+<div class="toolbar">
+  <label class="search">
+    <span class="visually-hidden" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">搜尋期數</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="M20 20l-3.5-3.5"></path>
+    </svg>
+    <input type="search" id="q" placeholder="搜尋主題、建議或日期" autocomplete="off">
+  </label>
+  <div class="tag-filters" role="group" aria-label="依主題篩選">
+    <button type="button" class="tag-btn is-active" data-tag="" aria-pressed="true">全部</button><button type="button" class="tag-btn" data-tag="手機/3C" aria-pressed="false">手機/3C</button><button type="button" class="tag-btn" data-tag="情緒" aria-pressed="false">情緒</button><button type="button" class="tag-btn" data-tag="溝通" aria-pressed="false">溝通</button><button type="button" class="tag-btn" data-tag="讀書方法" aria-pressed="false">讀書方法</button><button type="button" class="tag-btn" data-tag="動機" aria-pressed="false">動機</button><button type="button" class="tag-btn" data-tag="會考" aria-pressed="false">會考</button><button type="button" class="tag-btn" data-tag="睡眠" aria-pressed="false">睡眠</button><button type="button" class="tag-btn" data-tag="時間感" aria-pressed="false">時間感</button><button type="button" class="tag-btn" data-tag="運動" aria-pressed="false">運動</button><button type="button" class="tag-btn" data-tag="家長自我照顧" aria-pressed="false">家長自我照顧</button>
+  </div>
+</div>
+<div class="archive-head">
+  <h2 id="archive-title">過去期數</h2>
+  <p class="result-meta" id="result-meta">共 18 期</p>
+</div>
+<div class="issue-list" id="issue-list">
+<a class="issue-card is-latest" href="2026-12-01/" data-date="2026-12-01" data-tags="情緒|溝通|會考|家長自我照顧" data-search="2026-12-01 2026 年 12 月 1 日（二） 12 月 1 日（二） 今天 5 則都在談「看不見的壓力」：離會考還有半年，有 ADHD 特質的孩子嘴上說「還好」，心裡可能比我們以為的更緊繃；大人先穩住自己、少追問分數，孩子才有空間說出來，也才有力氣準備。 今晚只做一件事：不問進度、不問分數，只輕輕說一句「最近考試多，累的話可以跟我說，我都在」，說完就去做自己的事，不追問、不等他回答。 情緒 溝通 會考 家長自我照顧 ADHD 的孩子也會焦慮：看起來「無所謂」，可能是壓力藏起來了 林醫師指出，ADHD 的孩子常常看起來無憂無慮、對成績不太在意，但研究顯示大約每 4 位 ADHD 患者中就有 1 位同時有焦慮症。原因之一是長期在課業、人際上受挫，一般人不太費力就能完成的事，對他們卻要花掉很多時間和自制力，久了就對「能不能做好」失去信心，於是逃避或顯得消極，又常被誤解成偷懶、不負責。焦慮也可能以頭痛、肚子痛、睡不好、一要上台就退縮的樣子出現。文章也提醒，父母本身的壓力和激烈的情緒反應，同樣可能讓孩子更焦慮；若懷疑有焦慮，最好請專業醫師釐清症狀來源，再決定怎麼協助。 亞東紀念醫院《亞東院訊》第 269 期（2022 年 4 月），精神科／心童心智科 林育如醫師〈『注意力不足與過動』的孩子 也會容易焦慮嗎？〉 大型追蹤研究：成績、焦慮憂鬱與 ADHD 症狀彼此相關，憂鬱的訊號要早點看見 研究團隊追蹤上萬名美國孩子，看學校成績、焦慮或憂鬱症狀、ADHD 症狀這三件事怎麼互相影響。結果發現：成績和焦慮憂鬱症狀有關，但成績變差不一定會「接著」讓情緒變差，反過來也一樣；ADHD 症狀則同時和成績、焦慮憂鬱都有關係。值得注意的是，憂鬱症狀較多的孩子，之後的 ADHD 症狀變化也較不理想。作者的結論是：要早一點辨識憂鬱的訊號，避免衍生出更多困難。對家長來說，意思是：孩子若持續悶悶不樂、對原本喜歡的事也提不起勁，這不只是「不想讀書」，值得認真看待。 PLOS One，2026 年 5 月，Visser、Ehm、Brandenburg（荷蘭 Radboud 大學、德國 TU Dortmund 等），使用美國 ABCD 青少年大腦認知發展研究資料（11,867 位孩子，9～10 歲起追蹤四個時間點） 會考前焦慮怎麼辦？先聽、再聚焦可以控制的事，讓成績像「浮球」 文章提醒，青春期孩子就算看起來冷靜，也可能正承受很大的壓力，像「情緒刺蝟」一樣不肯說。焦慮常來自過高的期待、過去考差被責備的經驗，以及被拿來和別人比較。專家建議四件事：一是先傾聽與同理，避免說「想開一點」、「不要想太多」，改問「你是不是覺得壓力很大？」；二是當孩子覺得「一定會考砸」時，陪他想「最壞會怎樣、真的發生了我們怎麼處理」，把焦點拉回複習時程、作息這些可以掌握的事；三是一起練習散步呼吸等正念方法；四是把目標設在比現在高 5%～10% 的範圍，避免「考不好就完了」。也提醒大人先穩住自己：焦躁時先停 90 秒、深呼吸幾次再開口。 親子天下會員中心〈會考前焦慮怎麼辦？父母與孩子如何一起面對這場心理戰？〉（2025 年 5 月發布、2026 年 1 月更新），引述兒童青少年精神科鄭佳益醫師、臨床心理師王意中、心理師黃之盈等人 考試焦慮會讓腦袋「當機」：用練習題、作答計畫和放鬆技巧把控制感找回來 神經心理師指出，焦慮會讓孩子在考試時「想不清楚、判斷不了」，本來會的也像被雲遮住；有 ADHD 或學習困難的孩子本來就容易對學校緊張，考試時更明顯，尤其當他知道自己做題比較慢、時間又有限。降低焦慮可以從準備方式開始：熟悉考試題型、盡量做模擬練習、猜可能會考的題目並實際作答、找出單元的大主題。考試當下也要有「作戰計畫」：卡住的題目先跳過、不要在一題耗太久、用深呼吸或握壓力球讓自己穩下來，並接受「有些題目不會沒關係，往下一題走」。焦慮特別嚴重的孩子，也可能符合延長時間或中途休息等考試服務的條件。 Child Mind Institute（美國兒童心理健康非營利機構），〈Tips for Beating Test Anxiety〉，作者 Rachel Ehmke，臨床專家 Matthew Cruger, PhD、Ken Schuster, PsyD Podcast：孩子說「還好啦，別管我」？陪考不嘮叨、不施壓、不接手 這集談青少年為什麼一被問到學校就關機：他們覺得脆弱，也怕爸媽反應太大，「我很好，考得還行，別管我」就是最常見的回答。來賓指出，大考特別讓人緊張，因為風險高、結果被看見、準備期又很長；爸媽每一次的反應，都會變成孩子下次要不要開口的「範本」。她的建議是：冷靜地聽、問孩子自己的想法，把重點放在過程和努力而不是分數，幫他建立穩定的讀書習慣，也留意大人自己的焦慮，讓孩子在壓力中慢慢長出韌性。節目為英文，可在官網找到這集，或用 Spotify、Apple Podcasts 收聽。 Parenting Teenagers Untangled Podcast（主持人 Rachel Richards），〈School Stress and Exams: The Secret to Parents Helping Teens and Tweens Thrive〉，來賓 Katharine Radice（《The Parent&#x27;s Guide to Exam Stress》作者），2026 年 6 月 17 日，約 49 分鐘">
   <span class="when">2026 年 12 月 1 日（二）</span>
   <h2>今天 5 則都在談「看不見的壓力」：離會考還有半年，有 ADHD 特質的孩子嘴上說「還好」，心裡可能比我們以為的更緊繃；大人先穩住自己、少追問分數，孩子才有空間說出來，也才有力氣準備。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚只做一件事：不問進度、不問分數，只輕輕說一句「最近考試多，累的話可以跟我說，我都在」，說完就去做自己的事，不追問、不等他回答。</p>
+  </div>
+  <div class="tags"><span class="tag">情緒</span><span class="tag">溝通</span><span class="tag">會考</span><span class="tag">家長自我照顧</span></div>
+  <div class="card-foot">
+    <span class="item-count">5 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-30/">
+<a class="issue-card" href="2026-11-30/" data-date="2026-11-30" data-tags="讀書方法|時間感" data-search="2026-11-30 2026 年 11 月 30 日（一） 11 月 30 日（一） 今天 5 則都在談「時間」：ADHD 的孩子對時間的感覺本來就比較模糊，催他「快一點」不如把時間變成看得見的東西：時鐘、倒數、歌單、往回排的日曆，再陪他比一比「我以為要多久」和「實際花了多久」。 今晚只做一件事：開始寫一份作業前，輕鬆問孩子一句「你猜這份要多久？」，把他的答案和開始時間寫在便利貼上；寫完再一起看實際花了幾分鐘。猜錯也不糾正，只說「好，下次我們就知道了」。 讀書方法 時間感 不是故意拖：研究發現 ADHD 孩子對「過了多久」的感覺比較不準 香港大學團隊整合 27 篇研究後發現，有 ADHD 的兒童和青少年在判斷時間長短時，比同齡孩子「不夠準」也「比較不穩定」，而且更傾向把時間估得比實際長。換用不同的計時作業、用看的或用聽的，結果都差不多。這給爸媽一個重要的提醒：孩子說「我才玩一下下」、「等一下就去寫」，很可能不是在敷衍，而是他對時間流逝的感覺本來就比較模糊。與其責怪他「沒有時間觀念」，不如幫他把時間放到眼睛看得見的地方。 Journal of Attention Disorders，2022 年（2020 年線上發表），Zheng、Wang、Chiu、Shum（香港大學），統合分析（27 篇研究，1,620 位 ADHD 兒童青少年、1,249 位對照組） 下午要出門，整個早上什麼都做不了？認識青少年的「等待模式」 作者整理青少年「時間盲」常見的四種樣子：看起來不著急、事情快來不及才恐慌、從好玩的事轉到無聊的事特別難，以及「等待模式」：知道晚一點有行程（例如看牙醫），就算還有好幾個小時，也很難開始做任何事。她建議：家裡多放時鐘、用顯示剩餘時間的倒數器；計畫時預設多留約 30 分鐘緩衝；把「10 分鐘」換成「大約三首歌」，做幾個不同長度的歌單；任務切小塊，只要求做一段時間或做到一半就可以收起來；設一個「出發鬧鐘」，鬧鐘響之前可以先不去想後面的行程。長期作業則鼓勵「每天碰它一下」，讓遠方的期限不再那麼抽象。 ADDitude，臨床心理師 Suzanne Allen（Psy.D.），〈Is Your Teen Stuck in ADHD Waiting Mode?〉，2026 年 7 月 1 日更新 「你猜要多久？」：先估再對照，用不帶評價的方式建立時間感 文章指出，拖拉常被誤認為沒動機，其實和 ADHD 對時間的感知較弱有關：對孩子來說，時間好像只分成「現在」和「不是現在」，遠方的期限要等到變成「現在」才會動起來。建議的練習之一是「預估任務時間」：開始前問孩子「你覺得這份作業要多久？」，就算他估得太少也先不糾正，讓他實際做做看，再一起看預估和實際的落差，討論哪裡特別花時間（分心、找不到課本、沒看清楚題目）。下次就用「上次類似的作業大概花了 15 分鐘，你覺得這次要多久？」來回顧。文章的例子是國小孩子，但「先估、再做、再對照」的方法同樣適合國中生。 安兒康小兒專科診所（台北市松山區）衛教文章，〈時間管理〉，參考 Peg Dawson 與 Richard Guare《Executive Skills in Children and Adolescents》等資料 大範圍複習怎麼排？從截止日往回填，連家庭活動也要放進去 這份給老師的教學模組把時間管理拆成三步：估計時間、安排時間、監控時間表。大作業先拆成小步驟，替每一步估時間；比起單純把時間加總，更好的做法是拿日曆「從截止日往回排」，並且預留意外的緩衝，把社團、球隊練習、家庭旅行這些外部行程也放進去，孩子才會知道真正該從哪一天開始。每週或每日的時間表裡，要有固定的讀書時段、讀一小時後短暫休息、休閒活動，以及「分幾個晚上準備考試，而不是前一晚臨時抱佛腳」。模組也提醒：只把計畫表交給孩子通常沒用，大人需要說明為什麼、示範怎麼用、陪著練習、常常檢查。 美國范德堡大學皮博迪教育學院 IRIS 中心（美國教育部特殊教育計畫辦公室資助），學習策略教學模組繁體中文版〈第 7 頁：時間管理〉 Podcast：孩子總是低估作業要花多久？教他「估時間」的實用方法 這集專家講座針對「孩子長期低估作業要花多久、專案一變複雜就當機，最後焦慮、哭泣或遲交」的情況，談為什麼 ADHD 學生的時間管理和其他執行功能困難會變成「抗拒寫作業」，以及怎麼教孩子練習估時間、用視覺提示、計時器和計畫表、把作業拆成小段、建立容易開始的寫作業環境，還有孩子跟不上時，家長可以怎麼和老師溝通。講者在公立學校體系服務超過 30 年，長期和學習障礙、情緒行為障礙的學生工作。節目內容為英文，可在網頁上直接收聽或用 Podcast App 下載。 ADDitude Podcast #576〈Beat The Clock: Time Estimation and Management Help for Students with ADHD〉，講者 Beverley Holden Johns（學習與行為顧問、特殊教育著作 23 本），2025 年 9 月首播">
   <span class="when">2026 年 11 月 30 日（一）</span>
   <h2>今天 5 則都在談「時間」：ADHD 的孩子對時間的感覺本來就比較模糊，催他「快一點」不如把時間變成看得見的東西：時鐘、倒數、歌單、往回排的日曆，再陪他比一比「我以為要多久」和「實際花了多久」。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚只做一件事：開始寫一份作業前，輕鬆問孩子一句「你猜這份要多久？」，把他的答案和開始時間寫在便利貼上；寫完再一起看實際花了幾分鐘。猜錯也不糾正，只說「好，下次我們就知道了」。</p>
+  </div>
+  <div class="tags"><span class="tag">讀書方法</span><span class="tag">時間感</span></div>
+  <div class="card-foot">
+    <span class="item-count">5 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-29/">
+<a class="issue-card" href="2026-11-29/" data-date="2026-11-29" data-tags="手機/3C|動機" data-search="2026-11-29 2026 年 11 月 29 日（日） 11 月 29 日（日） 今天 5 則都在談「約定」：ADHD 的大腦偏好小而立刻的回饋，所以獎勵要具體、即時、做得到；規則事先和孩子一起講好、全家一致執行，臨場只說兩句話，就能少掉很多每晚重新談判的爭吵。 今晚只做一件事：和孩子講好一個「做完馬上兌現」的小約定，例如「先完成 20 分鐘的數學，就有 15 分鐘自由用手機」；他做到的當下就兌現，並具體說一句「你剛剛自己開始，而且寫完了」。 手機/3C 動機 為什麼「撐到週末再獎勵」常常沒用？ADHD 的大腦更偏好「小而立刻」 研究團隊整合 37 組比較後發現，有 ADHD 的人比一般人更常選「小但立刻拿到」的獎勵，而不是「大但要等」的獎勵，效果量屬於小到中等。還有一個很實用的發現：當獎勵是「真的拿得到」而不是「假設的」，這個差異幾乎加倍。作者認為，這和 ADHD 對「等待」特別難受、以及「說說而已」的獎勵比較提不起勁有關。換句話說，孩子不是不在乎成果，而是遠在天邊的獎勵（會考、下個月的禮物）對他的大腦來說太模糊。 Journal of Attention Disorders，2021 年（2018 年線上發表），Marx、Hacker、Yu、Cortese、Sonuga-Barke，統合分析（37 組比較、3,763 位受試者，其中 53% 有 ADHD） 集點獎勵只撐兩天？問題常出在四個細節 很多爸媽說「獎勵試過了，沒用」，醫師拆解常見的失敗原因：第一，目標太模糊，「要乖」「認真一點」孩子不知道怎麼做，要改成動詞句，例如「晚上八點前收好書包」。第二，獎勵太遠，要小而不斷，最好做完當下就給。第三，難度要讓孩子花七、八成力氣就做得到，一次不要放太多目標。第四，全家要一致，不能一個嚴格、一個放水。執行後每個月檢討一次，養成習慣兩、三個月後再換新目標。 信昕診所（新北市蘆洲）衛教文章，〈集點獎勵對ADHD有用嗎？來看獎勵法常見的誤解〉 給大孩子的點數制：點數只加不扣，吵起來先各自離開幾分鐘 梅約診所的家長手冊建議，對大孩子和青少年，點數制比貼紙更合適：和孩子一起列出 3 到 4 個最想看到的行為，以及 5 到 10 個可以兌換的權利（手機或電腦時間、和朋友出去、零用錢、特別活動）。幾個關鍵規則：點數在孩子第一次被提醒就做到時給；犯錯時不扣已經賺到的點數，另用其他後果處理；小獎多給、立刻給，比久久才一次大獎更有用。手冊還特別給青少年一個版本的「暫停」：談話變激動時，提議大家都先離開幾分鐘冷靜，不是處罰，是讓雙方準備好再談。 Mayo Clinic Children&#x27;s Center 家長衛教手冊，〈Encouraging Good Behavior in Older Children and Teens: A Practical Guide for Parents〉（MC6378） 太寬或太嚴都會吵：訂一條孩子看得懂、全家一起守的手機規則 心理師從辯證行為治療（DBT）的角度指出，很多家庭在手機問題上卡在兩個極端之間擺盪：有時整天放著不管，有時一爆發就斷網、沒收。孩子因此找不到一條清楚可依循的線。建議是「訂明確的規則，始終如一地執行；也願意就某些問題協商，不要只用處罰互動」。規則要談清楚能用手機做什麼、何時、何地、多久，而且最好是全家一起守的，例如晚上十點後不用、吃飯不滑。讓孩子說出他在哪些情境真的需要手機，再一起討論。文章也提醒：如果孩子在衝突中說出要傷害自己的話，一定要認真看待，必要時尋求專業協助。 臺北市政府自殺防治中心「好文分享」，陳柏任諮商心理師，〈親子溝通的困境—談青少年的手機使用之親子互動〉 「再五分鐘！」時別接球：兩句話說完界線，協商留到冷靜時 孩子在防禦狀態時，大人講越多道理，孩子越能抓到語病來辯，焦點就從「去寫功課」變成「誰吵贏」。作者建議「兩句話結束法」：第一句表達理解與規則（「我知道你還想看，但現在是約好的功課時間」），第二句說清楚行動（「請關掉，進房開始」），說完就溫和離開，不回應後續的碎念。孩子對規則有意見是正常的，但不要在情緒當下即興談判，而是約一個冷靜的時間（例如週末早餐）請他提出具體的替代方案。文章以國小中高年級為例，同樣適用於國中生。 親子天下，黃慧瑜（小魚老師），〈青春期孩子愛頂嘴？五大親子心法建立溝通界線〉，2026 年 9 月 16 日">
   <span class="when">2026 年 11 月 29 日（日）</span>
   <h2>今天 5 則都在談「約定」：ADHD 的大腦偏好小而立刻的回饋，所以獎勵要具體、即時、做得到；規則事先和孩子一起講好、全家一致執行，臨場只說兩句話，就能少掉很多每晚重新談判的爭吵。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚只做一件事：和孩子講好一個「做完馬上兌現」的小約定，例如「先完成 20 分鐘的數學，就有 15 分鐘自由用手機」；他做到的當下就兌現，並具體說一句「你剛剛自己開始，而且寫完了」。</p>
+  </div>
+  <div class="tags"><span class="tag">手機/3C</span><span class="tag">動機</span></div>
+  <div class="card-foot">
+    <span class="item-count">5 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-28/">
+<a class="issue-card" href="2026-11-28/" data-date="2026-11-28" data-tags="讀書方法|家長自我照顧" data-search="2026-11-28 2026 年 11 月 28 日（六） 11 月 28 日（六） 今天的主題是「先穩住大人，再談孩子的專注」：認識安靜型的分心不是懶，看看正念對家長和青少年的研究證據，也誠實看一個沒有成功的執行功能課程，提醒我們技巧要放進日常生活才會長出來。 今晚只做一件事：在開口提醒孩子之前，先停下來做三次慢慢的呼吸，問自己一句「我現在想要的是吵贏，還是讓他願意動起來？」再決定要不要說。 讀書方法 家長自我照顧 「明明很聰明，就是太粗心」？安靜型的分心，不是懶散 精神科醫師提醒，分心型 ADHD 的孩子不吵不鬧，常被誤會成「不努力、少根筋」。常見三個特徵：做枯燥、重複的事很難撐久，一點聲音就分心；時間管理和規劃卡關，容易忘東忘西、一直拖；但遇到超有興趣的事（例如遊戲）反而會「過度專注」，很難轉移，於是大人更容易以為「他不是不能，是不想」。長期被誤解，比較容易出現焦慮、低自尊。醫師建議除了醫療協助，也要用番茄鐘分段、把大任務拆小、視覺化行事曆來搭生活鷹架。 臺北市政府衛生局新聞稿，臺北市立聯合醫院中興院區精神科主任蔣立德，〈別再誤把分心當懶散 分心型ADHD 不吵鬧的隱形掙扎者〉，2026 年 11 月 26 日 爸媽每天 5 分鐘正念練習，四週後壓力明顯下降 研究把 98 位 ADHD 孩子的家長隨機分成兩組，一組參加四週、每週一次 90 分鐘的線上正念教養課，加上每天 5 分鐘在家練習和手機提醒；另一組照常看診。結果上課組的教養壓力明顯下降，兩個月後仍然維持；家長也覺得孩子的分心和過動在課程剛結束時有減少。對孩子的對立反抗行為則沒有明顯差別。重點是：門檻很低的每日小練習，大多數家長都做得到，而且先受益的是大人自己。 Mindfulness 期刊（Springer），Phasuke 等人，泰國 ADHD 家長線上正念教養隨機對照試驗，2026 年 9 月 16 日 正念對 ADHD 孩子有小到中度幫助，年紀大一點的效果更明顯 研究團隊整理了 17 篇、近三千名孩子的隨機對照試驗，發現正念練習在分心、衝動、執行功能和課業任務表現上都有小到中度的改善。有兩個對青少年家庭很有意思的發現：平均年齡超過 10 歲的研究效果比較大；練習時數越多，衝動方面的改善也可能越明顯。不過作者也提醒，研究品質參差，還需要更大型、更嚴謹的研究。 Frontiers in Psychology，Liu 等人，〈兒童與青少年 ADHD 的正念介入：隨機對照試驗的貝氏統合分析〉，2026 年 3 月 11 日 七週的執行功能課程沒有額外效果：技巧要「練在生活裡」 目標管理訓練（GMT）是教青少年在做事前「停一下、確認目標、拆步驟、檢查進度」的課程。研究讓 116 位平均 14.7 歲的 ADHD 青少年，隨機分成「一般門診照護＋七週團體課（另有家長和老師場次）」或「只有一般門診照護」。12 週後，執行功能、ADHD 症狀和生活功能，兩組都沒有明顯差別。這提醒我們：一門好課本身不一定夠，策略要在每天真實的場景反覆練、有人提醒，才比較可能變成習慣。 PMC 開放取用，Dyresen 等人，挪威多中心隨機對照試驗〈青少年 ADHD 的目標管理訓練（GMT）〉，2026 年">
   <span class="when">2026 年 11 月 28 日（六）</span>
   <h2>今天的主題是「先穩住大人，再談孩子的專注」：認識安靜型的分心不是懶，看看正念對家長和青少年的研究證據，也誠實看一個沒有成功的執行功能課程，提醒我們技巧要放進日常生活才會長出來。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚只做一件事：在開口提醒孩子之前，先停下來做三次慢慢的呼吸，問自己一句「我現在想要的是吵贏，還是讓他願意動起來？」再決定要不要說。</p>
+  </div>
+  <div class="tags"><span class="tag">讀書方法</span><span class="tag">家長自我照顧</span></div>
+  <div class="card-foot">
+    <span class="item-count">4 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-27/">
+<a class="issue-card" href="2026-11-27/" data-date="2026-11-27" data-tags="手機/3C|情緒|溝通|讀書方法|家長自我照顧" data-search="2026-11-27 2026 年 11 月 27 日（五） 11 月 27 日（五） 今天 4 則都在談「怎麼說」：用一個輕鬆的暗號幫大家換個語氣、用 GIVE 先接住情緒再談功課，再看研究怎麼說自尊與自我控制和遊戲停不下來的關係，最後用幾個執行功能小工具，把嘮叨換成孩子自己做得到的下一步。 今晚只做一件事：如果孩子回家想先滑手機、不想碰功課，先用溫和的語氣問一句「今天好像很累？發生什麼事了？」，認同他的感受，話尾不接「但是」；聽完再一起商量，是先吃點東西、還是休息十分鐘再開始。 手機/3C 情緒 溝通 讀書方法 家長自我照顧 一句「TOV」，讓吵架前多一次「重說一遍」的機會 Saline 博士觀察到，ADHD 家庭裡很多爭吵不是內容出了問題，而是語氣一下子衝上來，大人小孩都一樣。孩子往往聽不出自己說話的口氣，對批評又特別敏感，直接糾正常常適得其反。她的方法叫 TOV（Tone Of Voice，語氣）：先在平靜時跟全家說好，覺得對方語氣需要調整時，就說「TOV」，給對方一兩分鐘換個說法重來；如果還是做不到，就照事先講好的時間各自休息（多半十到十五分鐘就夠）。當孩子真的放低音量、換了用詞，大人要接住新的說法繼續談，事後再謝謝他的努力。她也提醒：孩子也可以對大人喊 TOV，大人要能笑著承認自己可以做得更好；而且一天用一次左右就好，用太多會失去意義。另一個搭配工具是 TBD（Take Back of the Day），每天一次機會，讓說出難聽話的人自己收回。 CHADD《Attention》雜誌，臨床心理師 Sharon Saline 博士，〈ADHD and Family Conflict: How to Reduce Verbal Aggression〉，2024 年 4 月 想叫孩子先寫功課？用 GIVE 先顧關係，用 STOP 先顧自己 文章介紹三個從辯證行為治療借來的溝通技巧。其中 GIVE 很貼近每天的場景：孩子放學心情很差、只想先用螢幕，大人希望他先寫功課。GIVE 是溫和（Gentle）、表達關心（Interested）、認同感受（Validating）、輕鬆的態度（Easy）：先用溫和的語氣問「今天好像過得很辛苦，發生什麼事？」，認真聽；再說出「難怪你現在不想寫功課」，這是認同感受，不等於答應給螢幕，而且要避免馬上接「但是」。氣氛鬆下來後，比較容易一起想出雙方都能接受的辦法，例如先吃點心或散步一下再開始。當大人自己已經氣到「看見紅色」時，就用 STOP：停下、退一步深呼吸、觀察現場和自己、再有意識地決定下一步。Reinhold 博士說，大人怎麼做，孩子就會學怎麼做。 Child Mind Institute，Michelle Shih 撰文，臨床專家 Julie Reinhold 博士（該院 DBT 計畫共同主任），〈DBT for Parents〉，2026 年 7 月更新 遊戲停不下來，和自尊、自我控制的關係比教養風格更明顯 研究者在泰國一家醫院的兒童青少年精神科門診，調查了 130 位 12 到 15 歲的 ADHD 青少年和他們的主要照顧者。結果有 11% 符合遊戲成癮，另外 34% 屬於高風險。有意思的是，照顧者的教養風格（不論偏正向或偏負向）和遊戲成癮之間，沒有看到顯著的直接或間接關聯；真正和遊戲成癮程度明顯相關的，是孩子自己的自尊和自我控制，兩者越高，遊戲成癮程度越低。作者建議，幫助這些孩子時可以把重點放在培養自尊與自我控制，並鼓勵家長一起參與。對家長來說，這提醒我們：除了訂規則，讓孩子在生活裡多一點「我做得到」的經驗，可能也同樣重要。 Journal of the Psychiatric Association of Thailand；Hemthuwanon、Prasartpornsirichoke、Ratanajaruraks（泰國朱拉隆功大學醫學院精神科），〈Prevalence and Association of Primary Caregivers&#x27; Parenting Styles with Gaming Addiction in Adolescents with ADHD〉，2026 年 9 月 不是沒動力，是執行功能在卡關：七個環節各有小工具 這份圖文整理指出，ADHD 青少年的動機忽高忽低，執行功能的落後是重要原因之一；文中提到 ADHD 孩子的執行功能發展大約晚三年，所以需要比同齡人更多的外在支持。它把「沒動力」拆成七個環節，各給幾個小方法：啟動困難就把任務拆小；時間感弱就用看得見時間流逝的計時器、從截止日往回排；組織困難就建立固定位置和流程，讓孩子「用看的，不用記的」；排優先順序時分清「急」和「重要」；專注撐不久就訂清楚的螢幕規則、設實際可行的工作時段、讓孩子自己選先做簡單還是困難的；堅持到底則要一起訂出做得到的目標，並先問好「你希望我怎麼提醒你回來繼續」。最後的「後設認知」，是用開放式問題讓孩子自己想：任務是什麼？第一步做什麼？分心了怎麼辦？ ADDitude 編輯部，〈7 Executive Functioning Deficits That Deflate Motivation for Teens with ADHD〉，2025 年 10 月更新">
   <span class="when">2026 年 11 月 27 日（五）</span>
   <h2>今天 4 則都在談「怎麼說」：用一個輕鬆的暗號幫大家換個語氣、用 GIVE 先接住情緒再談功課，再看研究怎麼說自尊與自我控制和遊戲停不下來的關係，最後用幾個執行功能小工具，把嘮叨換成孩子自己做得到的下一步。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚只做一件事：如果孩子回家想先滑手機、不想碰功課，先用溫和的語氣問一句「今天好像很累？發生什麼事了？」，認同他的感受，話尾不接「但是」；聽完再一起商量，是先吃點東西、還是休息十分鐘再開始。</p>
+  </div>
+  <div class="tags"><span class="tag">手機/3C</span><span class="tag">情緒</span><span class="tag">溝通</span><span class="tag">讀書方法</span><span class="tag">家長自我照顧</span></div>
+  <div class="card-foot">
+    <span class="item-count">4 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-26/">
+<a class="issue-card" href="2026-11-26/" data-date="2026-11-26" data-tags="情緒|溝通|讀書方法|家長自我照顧" data-search="2026-11-26 2026 年 11 月 26 日（四） 11 月 26 日（四） 今天 4 則從「爆炸的那一刻」談到「平常的書桌」：先懂情緒失控背後的多重原因、學會先降溫再溝通，再用讚美努力和一套簡單的整理系統，讓讀書少一點拉扯、多一點「我做得到」。 今晚只做一件事：如果對話開始升溫，先平靜地說「我們先各自冷靜十分鐘，等一下再談」，然後自己先離開現場；十分鐘後回來，只談一件事。 情緒 溝通 讀書方法 家長自我照顧 一言不合就暴怒？先降刺激、再溝通，界線和陪伴要一起給 林健禾醫師先替很多家長卸下一個擔心：ADHD 不等於暴力，大部分孩子不會出現攻擊行為。青少年情緒失控通常是好幾件事疊在一起：想要自主和家裡規範的拉扯、長期負向的互動、憂鬱等情緒困擾，以及 3C 使用和家規的衝突。ADHD 讓大腦的「煞車」比較慢，遇到等待、挫折時比較難及時踩住，但這不是品格問題。醫師的建議很實際：平時就把作息、3C 規則講清楚，哪些可以商量、哪些是底線；真的吵起來時，持續講道理沒什麼用，大人可以先離開、換個空間或換另一位家人接手，等雙方都降溫了再談。如果衝突已經威脅到安全，就要尋求醫療或其他專業協助。 良醫健康網，林勻熙採訪奇美醫學中心精神醫學部部長林健禾醫師，〈一言不合就暴怒？醫揭「青少年情緒失控6大可能因素」〉，2026 年 10 月 22 日 幫孩子學會調節情緒，爸媽要先學、先練 這篇回顧整理了能幫 ADHD 孩子和青少年調節情緒的心理治療方法，像認知行為治療、辯證行為治療（DBT）技巧、正念，以及專為 ADHD 青少年家庭設計的 RELAX 方案。研究者指出，情緒調節困難幾乎是 ADHD 的核心特徵之一，就算專注力改善了，情緒問題常常還在。有效的方案有一個共同點：把爸媽一起拉進來。以 RELAX 為例，爸媽比孩子早一週先學情緒調節和溝通技巧，之後親子再一起練習處理衝突；兩個前導研究都看到孩子的情緒失控減少、爸媽更能用支持的方式回應。作者也提醒，這些方法還需要更嚴謹的隨機對照試驗來確認。 Brain Sciences；Breaux 等人（美國維吉尼亞理工大學兒童研究中心），〈Review of Emotion Regulation Psychosocial Interventions for Children and Adolescents with ADHD〉，2026 年 5 月（DOI 10.3390/brainsci16060560） 讚美「努力」而不是「分數」，並給大一點的孩子多一點空間 孩子看起來「沒動力」，第一步是先想想有沒有東西擋在前面，例如專注困難、焦慮或學習上的卡關。接著，大人的參與很重要，但對青少年要拿捏：問太多會像審問，不如也分享自己一天的事，讓它變成聊天。如果一直盯著功課，孩子反而更抗拒，親子關係也會被拖累。專家建議把讀書拆成小段，每完成一段就有個小休息當獎勵；讚美要放在「卡住時還願意撐下去」「願意試試沒把握的題目」，而不是輕鬆拿到的高分。對大一點的孩子，偶爾把功課和他自己想要的未來連起來，也會讓努力變得比較有意義。 Child Mind Institute，Danielle Cohen 撰文，臨床專家 Laura Phillips、Ken Schuster、Kristin Carothers，〈Strategies to Motivate Kids to Study〉 整理書包、記好作業、排好計畫：國中生的 HOPS 組織訓練 HOPS 是一套專為 ADHD 國中生設計的「讀書整理術」：教孩子整理書包和講義夾、把作業和考試正確記在聯絡簿或計畫表上，再把大作業、大考拆成小步驟排進日程。孩子每達成一個具體目標就累積點數換獎勵，目標是慢慢把提醒和檢查的工作交還給孩子自己。家長也會參加兩次會談，學習怎麼檢查、怎麼給點數。隨機分組研究發現，參加 HOPS 的孩子在家長評估的整理能力、計畫能力和完成作業的行為上，都比等待組進步得多，而且三個月後還維持著。 School Psychology Review；Langberg、Epstein、Becker 等人，〈Evaluation of the Homework, Organization, and Planning Skills (HOPS) Intervention for Middle School Students with ADHD〉，2012 年（PMID 25355991）">
   <span class="when">2026 年 11 月 26 日（四）</span>
   <h2>今天 4 則從「爆炸的那一刻」談到「平常的書桌」：先懂情緒失控背後的多重原因、學會先降溫再溝通，再用讚美努力和一套簡單的整理系統，讓讀書少一點拉扯、多一點「我做得到」。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚只做一件事：如果對話開始升溫，先平靜地說「我們先各自冷靜十分鐘，等一下再談」，然後自己先離開現場；十分鐘後回來，只談一件事。</p>
+  </div>
+  <div class="tags"><span class="tag">情緒</span><span class="tag">溝通</span><span class="tag">讀書方法</span><span class="tag">家長自我照顧</span></div>
+  <div class="card-foot">
+    <span class="item-count">4 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-25/">
+<a class="issue-card" href="2026-11-25/" data-date="2026-11-25" data-tags="手機/3C|溝通|睡眠" data-search="2026-11-25 2026 年 11 月 25 日（三） 11 月 25 日（三） 今天 4 則都繞著「手機」：先看懂孩子在手機裡得到什麼、用三個指標判斷是不是真的失控，再用環境設計取代嘮叨，最後守住晚上十點這條線，讓睡眠和隔天的專注一起回來。 今晚只做一件事：不要喊「別再滑了」，找個輕鬆的時候好奇地問一句「你最近在玩（看）什麼？哪裡最好玩？」只聽，不評論、不訂規則。 手機/3C 溝通 睡眠 爸媽看見「工具」，孩子看見「自己的空間」：手機衝突的真正落差 為什麼每次叫孩子放下手機，最後都吵起來？作者認為核心是「世界觀的落差」：大人把手機當成一個工具，孩子卻把它當成和朋友相處、表達自己的生活空間，被突然禁止或沒收，感覺像個人世界被闖入。大人有時又前後不一，一邊說「要學數位能力」，一邊罵「玩遊戲浪費時間」，孩子摸不清界線，就更容易反抗、偷用或說謊。作者建議先了解孩子怎麼用手機，再一起訂「全家都遵守」的規則，並把理由說清楚。 未來親子，摘自金碩宰《大腦比你先決定！》（幸福文化），〈愈管手機，親子關係反而愈僵？〉，2026 年 11 月 25 日 用得久不等於成癮：心理學者的「失能、失控、戒斷」三指標 柯慧貞老師提醒，判斷孩子是不是手機成癮，不能只看時間長短，而要看三件事：一是「失能」，學業、作息、健康已經明顯受影響；二是「失控」，明知不好、也想少用，卻停不下來；三是「戒斷或耐受」，停用時非常焦躁、痛苦，而且需要越用越久才滿足。她也提醒，在管之前，先想想孩子在網路上得到了什麼：成就感、快樂、自主感。如果大人只看到壞處，孩子會覺得「你根本不懂我」，溝通就會失效。 親子天下，親師關鍵字 Podcast EP.85 專訪亞洲大學副校長柯慧貞（網路成癮防治心理學者），2026 年 11 月 3 日更新 別跟螢幕比意志力：用「環境設計」和「先做完再解鎖」取代嘮叨 作者說，遊戲和 App 常用「不確定什麼時候會中獎」的獎勵設計（像抽卡、下一局可能更好），對本來就在找多巴胺的 ADHD 大腦特別有吸引力，所以停不下來不是品格問題。與其每天提醒、談判，不如把力氣放在環境：某個時間之後螢幕放到公共區域、裝置一律在房間外充電；再建立「先做完該做的，螢幕才開放」的固定規則，每天一樣，讓結構替大人說話。文中也提到延後給手機的倡議，但對已經有手機的國中生，可以先從充電位置和解鎖順序做起。 ADDitude，Michael McLeod（GrowNOW ADHD 創辦人、《The Executive Function Playbook》作者），〈Why Kids with ADHD Get Stuck in the Screen-Time Loop〉，2026 年 11 月 14 日更新 晚上十點後多滑的每一分鐘，幾乎都從睡眠裡扣掉 這份研究不是靠孩子自己回答，而是用手機 App 自動記錄使用時間、用手環量睡眠，累積了七千多個晚上的資料。結果發現：同一個孩子在晚上十點後比平常多用手機的那幾晚，入睡時間明顯延後，總睡眠也變短；每多用一分鐘，大約晚睡將近一分鐘。而且越晚用，影響越大；睡前最後幾分鐘還在滑，入睡後前半小時也比較容易醒來。研究者認為，減少晚間、尤其是十點以後的使用，可能對睡眠有幫助。 JAMA Pediatrics；Zhao、Hale、Christakis，〈Evening Phone Use and Sleep Outcomes Among Youth〉，2026 年 10 月（DOI 10.1001/jamapediatrics.2026.4902），美國 ABCD 研究 425 位約 15 歲青少年">
   <span class="when">2026 年 11 月 25 日（三）</span>
   <h2>今天 4 則都繞著「手機」：先看懂孩子在手機裡得到什麼、用三個指標判斷是不是真的失控，再用環境設計取代嘮叨，最後守住晚上十點這條線，讓睡眠和隔天的專注一起回來。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚只做一件事：不要喊「別再滑了」，找個輕鬆的時候好奇地問一句「你最近在玩（看）什麼？哪裡最好玩？」只聽，不評論、不訂規則。</p>
+  </div>
+  <div class="tags"><span class="tag">手機/3C</span><span class="tag">溝通</span><span class="tag">睡眠</span></div>
+  <div class="card-foot">
+    <span class="item-count">4 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-24/">
+<a class="issue-card" href="2026-11-24/" data-date="2026-11-24" data-tags="手機/3C|情緒|讀書方法|會考" data-search="2026-11-24 2026 年 11 月 24 日（二） 11 月 24 日（二） 今天 4 則的共同主題：孩子「卡住」、「停不下來」，很多時候不是態度問題——是情緒那道牆、家裡的螢幕習慣和讀書方法在推著他走；大人調整環境和方法，比加大音量更有用。 今晚只做一件事：孩子對著作業發呆時，別催「快點寫」，改問一句「第一步是什麼？我陪你把第一題看完。」陪他跨過開頭就好。 手機/3C 情緒 讀書方法 會考 坐在書桌前 20 分鐘一個字都沒寫？他可能卡在「可怕之牆」前面 作者把孩子面對作業時那股說不出的焦慮、害怕失敗、覺得好累的情緒，稱為一道「可怕之牆」。ADHD 孩子的執行功能比較吃力、過去又累積了不少挫折，這道牆特別高。很多爸媽把「遲遲無法開始」誤會成反抗，於是要嘛盯得更緊，要嘛乾脆幫太多，兩種都無法讓孩子長出自己的力氣。作者建議三步：先處理情緒（大人也先穩住自己，承認「這真的很煩」，同時說清楚事情還是要做）；把「要交出什麼」講清楚；把任務切成很小的步驟，陪孩子做完第一步，之後讓他自己接手。把「牆」當成共同的敵人，而不是把孩子當成問題。 ADDitude，Brendan Mahan（教育碩士、ADHD 教練），〈Scaling the Wall of Awful〉，2026 年 11 月 11 日更新 爸媽的螢幕習慣，一兩年後會反映在孩子的打電動時間上 研究追蹤了七千多位青少年，看爸媽的「螢幕教養方式」和孩子一到兩年後打電動的關係。結果發現：爸媽自己常用螢幕、吃飯時開著螢幕、房間裡有螢幕，或用螢幕當獎懲工具（例如「乖就讓你玩」「不乖就沒收」），孩子之後的電玩時間比較長；而爸媽有留意、有和孩子約定限制的家庭，孩子之後打電動比較少，玩限制級遊戲的機會也比較低。研究者的結論是：大人參與和以身作則，對孩子的電玩習慣有影響。 World Journal of Pediatrics；Nagata 等人，美國 ABCD 青少年腦發展研究 7,407 位約 13 歲青少年的追蹤分析（DOI 10.1007/s12519-025-01009-y，PMC12871385） 準備會考：「自己考自己」比再讀一遍有效，對 ADHD 學生也一樣 研究比較了 36 位 ADHD 大學生和 36 位一般大學生，讓他們用兩種方式記東西：一半一直重讀，一半反覆「蓋起來自己考」。結果所有人都是「自己考自己」記得比較好，ADHD 學生也一樣受益。不過，沒有服藥的 ADHD 學生整體表現較低，研究發現他們在讀的當下比較少用「深度」的方法（例如和舊知識連結、自己用話解釋）。意思是：自我測驗很值得用，但最好搭配讀的時候就先理解、整理，效果才會更完整。 Frontiers 期刊；Minear、Coane 等人，〈Is practice good enough? Retrieval benefits students with ADHD…〉（PMC10397724） ADHD 是「神經多樣性」還是需要治療？台灣兒心醫學會說：兩者不衝突 最近網路上流傳「ADHD 不該被當成疾病」的說法，學會出面說明：尊重每個人大腦的差異（神經多樣性）是對的，但當症狀已經造成明顯的痛苦、影響學業、人際和生活時，診斷和治療就有必要。診斷不是貼標籤，而是讓孩子能拿到醫療、特教和考試調整等資源。文章也提到，有些人到國高中甚至成年才被診斷，終於明白多年來被罵「懶、拖、不積極」其實有原因，反而鬆了一口氣。醫療介入和學校、家庭的環境調整，應該相輔相成。 台灣兒童青少年精神醫學會官方聲明，王亮人（高雄長庚醫院精神部主任）、林健禾理事長（奇美醫學中心精神醫學部部長），2026 年 11 月">
   <span class="when">2026 年 11 月 24 日（二）</span>
   <h2>今天 4 則的共同主題：孩子「卡住」、「停不下來」，很多時候不是態度問題——是情緒那道牆、家裡的螢幕習慣和讀書方法在推著他走；大人調整環境和方法，比加大音量更有用。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚只做一件事：孩子對著作業發呆時，別催「快點寫」，改問一句「第一步是什麼？我陪你把第一題看完。」陪他跨過開頭就好。</p>
+  </div>
+  <div class="tags"><span class="tag">手機/3C</span><span class="tag">情緒</span><span class="tag">讀書方法</span><span class="tag">會考</span></div>
+  <div class="card-foot">
+    <span class="item-count">4 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-23/">
+<a class="issue-card" href="2026-11-23/" data-date="2026-11-23" data-tags="手機/3C|情緒|動機|會考" data-search="2026-11-23 2026 年 11 月 23 日（一） 11 月 23 日（一） 今天 4 則的共同主題：國三孩子的動機不是「有或沒有」，而是被壓力、手機和家裡的氣氛一點一點推著走——大人能做的，是讓寫作業的時光少一點火藥味、多一點「我們一起」。 今晚只做一件事：孩子坐下來寫功課時，你只負責讓氣氛輕鬆——帶一杯飲料或一盤水果過去，說一句「辛苦了」就離開，不檢查、不問進度。 手機/3C 情緒 動機 會考 從國二升高一，ADHD 孩子的讀書動機每一分都更「值錢」 研究者從國二（八年級）開始追蹤一群 12 到 14 歲的孩子，大約一半有 ADHD，一路看到升上高中。結果發現，有 ADHD 的孩子在每個時間點的讀書動機都比較低；但從國中進高中這段，所有孩子的動機都在往下掉，沒有 ADHD 的孩子反而掉得更快。關鍵是：對 ADHD 的孩子來說，不論是「自己覺得有意思」的內在動機，還是「為了獎勵或目標」的外在動機，都和成績、作業表現有關。研究者提醒，目前很多做法偏重外在獎勵，也要想辦法培養孩子的自主感和內在動機。 Journal of Child Psychology and Psychiatry，2023 年；Smith、Flax、Becker、Langberg，美國 302 位八年級學生長期追蹤（PMID 37164935，DOI 10.1111/jcpp.13815） 陪寫作業，次數不是重點，大人的「心情」才是 這項研究想知道：孩子注意力不足、過動的症狀越明顯，為什麼成績常常越吃虧？結果發現，其中一條路徑是「寫作業時家長的正向情緒變少了」——孩子症狀越明顯，家長陪寫功課時越難保持愉快，而這份愉快感的減少，又和孩子之後的成績較低有關。研究者特別指出，重要的不只是陪了幾次，而是家長在作業時間的感受是不是正向的。如果家長自己也有注意力方面的困擾，陪作業會更辛苦，需要更多支持。 Learning and Individual Differences，2026 年；Goulet、Ratelle 等人，加拿大魁北克 1,505 位家長的長期資料（DOI 10.1016/j.lindif.2026.102867） 九年級有六成多把會考當最大煩惱：滑手機，有時是累壞後的「下班」 調查發現，覺得壓力大或非常大的中小學生，三年內從 36% 升到 47%；不喜歡上學的比例也跨過四成。把會考列為最大煩惱之一的比例逐年級上升，到九年級是 64%。另一個發現是：53% 的孩子同意，比起和朋友出門，待在房間滑手機、追劇、打電動更快樂、更放鬆。心理師陳雪如提到，有些孩子在學校一直處於維持形象的「營業中」狀態，回家滑手機是耗能過度後的社交退縮；國中校長陳君武則觀察到，短影音的「立即滿足」和讀書需要的「延遲滿足」落差很大，讓孩子更辛苦。 親子天下 2026 國中小學生學習與生活調查（全台 651 所國中小、有效樣本 12,470 份），陳雅慧、吳和懋、王韻齡報導，2026 年 6 月發布 期中「重開機」：一次只改一個習慣，用獎勵代替懲罰 Saline 博士指出，學期過一半，很多孩子動機下滑、成績不如預期，這正是一起調整習慣的好時機。她的五個建議：一、先管好自己，挑孩子吃飽、清醒的時候談，談話控制在 20 分鐘內，準備好讓自己冷靜的退路；二、和孩子一起訂目標，多說「我們」少說「你」，各提兩個想改的習慣，從重疊的那個開始；三、把例行流程設計得簡單具體，用鬧鐘或清單當開始寫作業的提示；四、用獎勵代替懲罰，懲罰教不出技能，還會拉開親子距離，例如先完成作業就能多換一點螢幕時間，「先做該做的，再做想做的」；五、預期孩子會反彈，事先準備替代方案，再小的進步都值得慶祝。 CHADD《Attention》雜誌，2024 年 2 月，臨床心理師 Sharon Saline（Psy.D.）">
   <span class="when">2026 年 11 月 23 日（一）</span>
   <h2>今天 4 則的共同主題：國三孩子的動機不是「有或沒有」，而是被壓力、手機和家裡的氣氛一點一點推著走——大人能做的，是讓寫作業的時光少一點火藥味、多一點「我們一起」。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚只做一件事：孩子坐下來寫功課時，你只負責讓氣氛輕鬆——帶一杯飲料或一盤水果過去，說一句「辛苦了」就離開，不檢查、不問進度。</p>
+  </div>
+  <div class="tags"><span class="tag">手機/3C</span><span class="tag">情緒</span><span class="tag">動機</span><span class="tag">會考</span></div>
+  <div class="card-foot">
+    <span class="item-count">4 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-22/">
+<a class="issue-card" href="2026-11-22/" data-date="2026-11-22" data-tags="手機/3C|溝通" data-search="2026-11-22 2026 年 11 月 22 日（日） 11 月 22 日（日） 今天 4 則的共同主題：規則能不能被接受，關鍵在「家裡那條說話的管道還通不通」——先讓孩子願意開口，再談手機和讀書。 今晚只做一件事：找一個孩子心情還不錯、手上沒在滑的時刻，問一句關於他喜歡的東西的話（「你最近在玩的那個遊戲，哪裡最好玩？」），聽他講完，不接任何「那你功課呢」。 手機/3C 溝通 ADHD 青少年和爸媽之間，最先變少的常常是「願意開口說」 研究者把青少年分成三組：沒有 ADHD、有 ADHD 但未用藥、有 ADHD 且穩定治療三個月以上，比較他們和爸媽的關係。結果有點出乎意料：三組在「關係好不好」「衝突多不多」上差不多，真正有差別的是「開放溝通」——未接受治療的 ADHD 青少年，比較少主動跟爸媽說心裡話；有治療的那組則和一般青少年差不多。另外，不論有沒有 ADHD，網路成癮程度越高，和爸媽的負向互動也越多。換句話說，關係不一定壞了，但「說話的管道」可能先變窄了。 Frontiers in Psychology，2026 年 5 月；Özaslan 等人，土耳其 155 位 12 到 18 歲青少年（DOI 10.3389/fpsyg.2026.1761478） 吵架那天大家都不好受，但隔天很多爸媽會悄悄「修補」 研究請 13 到 17 歲的青少年和爸媽每天記錄心情和有沒有起衝突。結果發現：起衝突的那天，親子雙方的好心情都變少、壞心情都變多，而且親子之間的情緒會互相傳染。有趣的是，當孩子某天心情特別差，隔天家長回報的衝突反而比較少——研究者推測，很多爸媽看到孩子難過，隔天會主動放軟、想辦法把氣氛修回來。這提醒我們：一次吵架不會毀掉關係，隔天的修補才是關鍵。 Emotion（美國心理學會期刊），2026 年；Keskin 等人，171 對親子連續 14 到 21 天寫每日日記（PMID 41490302） 沒收手機就鬧革命？先好奇、再管制的「降溫溝通術」 林醫師形容青春期大腦是「油門踩到底、煞車還沒裝好」的跑車：獎勵系統很早就很活躍，負責克制的前額葉要到二十幾歲才成熟。對很多孩子來說，螢幕提供了現實裡缺少的控制感、成就感、歸屬感，也是壓力大時的避難所。他提出三個心法：一、先好奇再管制，第一句不要說「你又在滑」，改問「你在看什麼？這個很好笑嗎？」；二、在平靜的時候一起談規則，而不是在爆炸當下硬講，規則包含時段、不能用的場合、違規後果，並一起寫下來貼著；三、在現實生活中幫孩子「搭舞台」，從最小的事肯定他，並增加打球、桌遊等實體活動。如果背後有焦慮、憂鬱或注意力的困擾，也建議找專業一起處理。 捷思身心醫學診所，林靖書醫師，2026 年 7 月 3 日 手機放桌上「不看」也會分心：讀書時讓手機離開房間 很多孩子會說「我邊讀邊回訊息也可以」，但專家指出，沒有人真的擅長多工，而注意力困難的孩子往往更不擅長，卻常以為自己很會。每次被訊息打斷，回到題目都需要一段「重新進入狀況」的時間，累積起來就是作業越寫越久、想得越淺。文章引用一項 2017 年研究：大學生把手機放在另一個房間，認知測驗表現比把手機靜音、蓋在桌上或放在包包裡更好，即使他們自覺沒在想手機。建議的做法不是全面禁止，而是跟孩子說明「手機離開，作業會比較快寫完，自由時間反而更多」，並安排固定的手機休息時間，休息時離開書桌去看，時間到再回來。 Child Mind Institute，撰文 Rachel Ehmke，臨床專家：神經心理師 Matthew Cruger 博士">
   <span class="when">2026 年 11 月 22 日（日）</span>
   <h2>今天 4 則的共同主題：規則能不能被接受，關鍵在「家裡那條說話的管道還通不通」——先讓孩子願意開口，再談手機和讀書。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚只做一件事：找一個孩子心情還不錯、手上沒在滑的時刻，問一句關於他喜歡的東西的話（「你最近在玩的那個遊戲，哪裡最好玩？」），聽他講完，不接任何「那你功課呢」。</p>
+  </div>
+  <div class="tags"><span class="tag">手機/3C</span><span class="tag">溝通</span></div>
+  <div class="card-foot">
+    <span class="item-count">4 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-21/">
+<a class="issue-card" href="2026-11-21/" data-date="2026-11-21" data-tags="手機/3C|情緒|溝通|動機" data-search="2026-11-21 2026 年 11 月 21 日（六） 11 月 21 日（六） 今天 4 則的共同主題：孩子看起來「不努力、不在乎」，很多時候其實是「卡住了」——當偵探找出卡在哪一步，比當法官判他懶惰更有用。 今晚只做一件事：把「你怎麼還不讀？」換成一句好奇的問題——「今天最卡的是哪一科、卡在哪一步？」聽完先說「原來如此」，不急著給建議，也不追加要求。 手機/3C 情緒 溝通 動機 孩子「不努力」？其實可能是四個環節中的某一個卡住了 作者說，「把事情做完」不是單一能力，而是四個環節：有興趣（動機）、開始、持續、收尾，後三個都很吃執行功能。孩子可能很想考好，卻還是卡在「開始」這一步。ADHD 的大腦對遙遠的獎勵比較「無感」，幾週後的考試很難轉換成「現在就讀」的拉力，這不是價值觀問題。她建議把「我的孩子不在乎」改成「這件事對他特別難，有一個技能需要練」，衝突溫度會下降。實際做法包括：把起步縮到最小（「先讀 5 分鐘」）、讓孩子說出逃避背後的感覺（「我好煩」「我很怕」）、把任務綁在固定時間點、定清楚的結束點、做完一小段立刻有小獎勵、10 分鐘專注加休息，以及教孩子「分心了就輕輕拉回來」，而不是苛責自己。 ADDitude，心理健康諮商師 Debbie Bolger（LMHC），2026 年 10 月 21 日更新 社群媒體用到失控，接下來一年注意力症狀可能更明顯 研究者比較同一個孩子在不同年份的變化，發現：某一年「問題性社群使用」（想停停不下來、影響生活）比平常高，下一年家長觀察到的注意力不足、過動症狀也跟著變高；反過來，注意力症狀並不能可靠地預測之後的問題性使用。這個關聯在男孩身上明顯，女孩則不顯著。重點不是「用了多久」，而是「用到失控的程度」。 JAMA Network Open，2026 年，分析美國 ABCD 長期追蹤研究 11,286 位青少年的逐年資料 與其處罰，不如當「偵探」：犯錯後一起找原因、訂下次的計畫 主持人分享她常用的「第二次才有後果」（Second Strike Consequences）做法：孩子第一次出狀況時，家長少當法官、多當偵探，陪孩子回顧發生了什麼、是哪個 ADHD 相關的困難卡住了（忘記、停不下來、時間感差），一起擬一個具體的下次計畫，並事先講好：如果同樣的事再發生，會有什麼公平、可預期的後果。她認為單純處罰教不會孩子缺少的執行功能，只會累積羞愧和權力拉扯；目標不是取消界線，而是讓孩子學會怎麼做對。 Podcast《Parenting ADHD with Annie Adjan》，2026 年 11 月 13 日，主持人為 ADHD 親職教練 國三孩子讀書發呆、一點小事就爆炸？可能是焦慮超載 許維堅醫師觀察到，會考前因頭痛、胃痛、易怒、失眠來看診的國三生明顯增加。孩子坐在書桌前發呆、對家長發脾氣，常被當成叛逆或態度不好，但其實可能是壓力超過負荷、大腦啟動警報，前額葉更難好好思考。這時家長若加強監督或說教，只會火上加油。他提出「三不三要」：不說教、不監督（不頻繁問「讀完了沒」）、不比較；要關心生活細節（「辛苦了」「要不要休息？」）、要陪孩子規律作息睡飽、要每天練習 10 到 15 分鐘腹式呼吸或伸展。家長的情緒，就是孩子備考環境的天氣。 健康醫療網，2026 年 4 月 29 日；受訪：衛生福利部草屯療養院兒童青少年精神科主任許維堅醫師">
   <span class="when">2026 年 11 月 21 日（六）</span>
   <h2>今天 4 則的共同主題：孩子看起來「不努力、不在乎」，很多時候其實是「卡住了」——當偵探找出卡在哪一步，比當法官判他懶惰更有用。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚只做一件事：把「你怎麼還不讀？」換成一句好奇的問題——「今天最卡的是哪一科、卡在哪一步？」聽完先說「原來如此」，不急著給建議，也不追加要求。</p>
+  </div>
+  <div class="tags"><span class="tag">手機/3C</span><span class="tag">情緒</span><span class="tag">溝通</span><span class="tag">動機</span></div>
+  <div class="card-foot">
+    <span class="item-count">4 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-20/">
+<a class="issue-card" href="2026-11-20/" data-date="2026-11-20" data-tags="手機/3C|情緒|動機|會考|睡眠" data-search="2026-11-20 2026 年 11 月 20 日（五） 11 月 20 日（五） 今天 4 則的共同主題：與其和手機「搶人」，不如在現實生活裡幫孩子累積成就感、連結與穩定的節奏，衝突自然會少一些。 今晚只做一件事：「捕捉一個好瞬間」。不提讀書、不提手機，只要看到孩子做了一件小小的好事（主動放下手機、倒水、跟您說一句話），就走過去具體說一句：「我看到你剛剛＿＿，謝謝你。」說完就離開，不加「如果你每天都這樣就好了」。 手機/3C 情緒 動機 會考 睡眠 比起禁止手機，更要在現實裡找回成就感 馬大元醫師說，大腦是「獎勵導向」的器官，電玩和短影音能在最短時間給最強的回饋；前額葉發展較慢的孩子，對未來、目標和代價比較難有感覺，自然會倒向最容易快樂的地方。當孩子在現實中沒有成就感，手機就成了避風港。所以家長要爭取的不是「禁止手機」，而是在生活中創造比手機更有成就感的真實經驗。他的核心是「揚長需及時，補短永不遲」：先放下自己的焦慮，不要每天拿放大鏡看孩子沒做好的地方，改成「捕捉好的瞬間」給予肯定；讀書動力則常從孩子有興趣的領域長出來，例如想學剪輯，就會自己去學軟體與鏡頭。 親子天下，精神科醫師馬大元線上講座 QA 摘錄，2026 年 11 月 電玩停不下來，和家庭衝突、學校投入、正向朋友有關 研究發現，有 ADHD 的孩子，電玩成癮問卷分數隨時間明顯較高。在九個可能的心理社會因素中，有三個是重要的「中間路徑」：和正向同儕一起參與活動的程度、對學校的投入感，以及家庭衝突。也就是說，家裡吵得越兇、在學校和朋友之間越找不到位置，孩子越可能把電玩當成唯一的去處。作者建議，強化同儕連結和改善家庭氣氛，可能是預防的著力點。 Frontiers in Psychiatry，2026 年，分析美國 ABCD 長期追蹤研究約 7,260 位青少年三年的資料 半夜偷玩手機？先看時段、睡眠和情緒，再談規則 研究發現，國中生深夜上網，常和睡眠品質差、憂鬱症狀較多、幸福感較低同時出現。醫師提醒，看到孩子用很久，別急著斷定成癮而全面禁止，要先看他在什麼時段用、睡得好不好、心情如何；半夜上網可能是情緒出口，也可能是白天被管太嚴只好躲在被窩偷玩。職能治療師分享案例：一位青少年因為晚餐後要做家事就被全面禁玩，結果乾脆熬夜打遊戲；後來雙方協議「做完家事後的空檔可以玩，時間到準時睡」，情況才改善。若孩子持續失眠、功能下降、情緒惡化或有自傷想法，應儘早找兒童青少年精神科。 健康醫療網，2026 年 10 月 30 日；受訪：臺中榮民總醫院精神部劉珈倩醫師、宋依霖職能治療師 會考衝刺的「三度」：穩度、效度、溫度 陪過許多國三生的吳昌諭主任認為，最後拉開差距的不是天份，而是三件事。穩度：放學後的時間才是關鍵，作息穩定、行程不要塞滿，每週留一段緩衝時間補洞、喘口氣。效度：不要「忙著感動自己」，主軸是「弱科先止血、錯題要回收、基本題不失分」，用「完成幾份卷、幾次錯題回收」來檢核，而不是坐滿幾小時。溫度：家長要當「輔助駕駛」不是「代駕」，看到模考成績先緩和自己的焦慮，一句話可能是補給，也可能是地雷。 翻轉教育（親子天下），國中教師吳昌諭專欄，2026 年 2 月 3 日">
   <span class="when">2026 年 11 月 20 日（五）</span>
   <h2>今天 4 則的共同主題：與其和手機「搶人」，不如在現實生活裡幫孩子累積成就感、連結與穩定的節奏，衝突自然會少一些。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚只做一件事：「捕捉一個好瞬間」。不提讀書、不提手機，只要看到孩子做了一件小小的好事（主動放下手機、倒水、跟您說一句話），就走過去具體說一句：「我看到你剛剛＿＿，謝謝你。」說完就離開，不加「如果你每天都這樣就好了」。</p>
+  </div>
+  <div class="tags"><span class="tag">手機/3C</span><span class="tag">情緒</span><span class="tag">動機</span><span class="tag">會考</span><span class="tag">睡眠</span></div>
+  <div class="card-foot">
+    <span class="item-count">4 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-19/">
+<a class="issue-card" href="2026-11-19/" data-date="2026-11-19" data-tags="手機/3C|溝通|讀書方法|動機|會考" data-search="2026-11-19 2026 年 11 月 19 日（四） 11 月 19 日（四） 今天 4 則的共同主題：讓規則和工具去當「壞人」，把停下螢幕、開始讀書的時刻事先安排好，家長就能少吵架、多陪伴。 今晚先和孩子約好一個「停下來之後要做的愉快小事」（例如一起吃點心或出門走 10 分鐘），時間到前 10 分鐘、5 分鐘各走到孩子身邊輕聲提醒一次；孩子真的停下來時，具體說一句：「時間到你就關掉了，這不容易，你做到了。」 手機/3C 溝通 讀書方法 動機 會考 PAUSE 五步驟：讓螢幕時間少一點拉扯 白皮書指出，App 和影音平台常用自動播放、無限滑動等設計讓人停不下來，ADHD 孩子在專注、獎賞感受和轉換活動上本來就比較吃力，所以更難關掉。在他們 2026 年的家長調查中，ADHD 孩子的家長說「幾乎每次都很難停下來」的比例，接近其他家長的三倍。建議用 PAUSE 五步驟：事先訂好界線並用裝置內建功能自動執行、預先安排轉換、了解螢幕在幫孩子做什麼、設立無螢幕的時段與空間、家長自己以身作則；而且一次只挑一個最做得到的開始。 Understood.org 與美國兒科醫學會（AAP）合作白皮書，2026 年 11 月 16 日發布 結合動機式晤談的親子行為治療，三年後的追蹤 STAND 是專為 ADHD 青少年設計的親子共同治療，結合動機式晤談，練習組織、時間管理與規劃，也處理親子衝突。研究隨機分派 278 位 11 到 17 歲的青少年，追蹤約三年。整體來看，和一般治療差不多；但由有證照的治療師帶領時，家長評的過動衝動、組織規劃能力，以及青少年自己評的親子衝突，都改善得比較多。重點在於：尊重孩子的自主、用討論代替說教，搭配具體的規劃技巧。 Journal of the American Academy of Child &amp; Adolescent Psychiatry（JAACAP），Sibley 等人，2024 年 10 月線上刊出（2025 年第 64 卷第 10 期） 孩子沉迷網路，常常是「果」不是「因」 兩位精神科醫師提醒，不要急著替孩子貼上「網路成癮」標籤。過度上網常常是一個訊號，背後可能是課業挫折、人際壓力或焦慮低落，網路成了逃避和取得安慰的地方。家長越焦慮、管越緊，孩子可能越疏離，形成惡性循環。比起單看時數，更該關心孩子在網路上做什麼，以及有沒有影響睡眠；把上網裝置放在客廳等公共空間，也能讓網路成為家人可以聊的話題。 信誼好好育兒，2026 年 2 月；諮詢：臺大醫院精神醫學部林煜軒醫師、臺北市立聯合醫院仁愛院區兒童青少年精神科李宛臻醫師 大考複習：先列範圍，再從考試日往回排 對 ADHD 學生來說，「把讀書這件事組織起來」常比讀書本身更難。作者建議：先把要考的具體範圍寫在紙上；再從考試日期往回排，把內容拆成小份量，排進固定的時段，並預留緩衝；每隔一段時間安排一天「進度檢查日」，不排新進度，落後就補、沒落後就當作獎勵；一天輪流讀兩到三科，讓腦袋保持新鮮；也讓孩子用自己有興趣的方式做讀書工具，例如畫圖、編成歌。 ADDitude，Leslie Josel（學生組織與學習規劃教練），2025 年 5 月更新">
   <span class="when">2026 年 11 月 19 日（四）</span>
   <h2>今天 4 則的共同主題：讓規則和工具去當「壞人」，把停下螢幕、開始讀書的時刻事先安排好，家長就能少吵架、多陪伴。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚先和孩子約好一個「停下來之後要做的愉快小事」（例如一起吃點心或出門走 10 分鐘），時間到前 10 分鐘、5 分鐘各走到孩子身邊輕聲提醒一次；孩子真的停下來時，具體說一句：「時間到你就關掉了，這不容易，你做到了。」</p>
+  </div>
+  <div class="tags"><span class="tag">手機/3C</span><span class="tag">溝通</span><span class="tag">讀書方法</span><span class="tag">動機</span><span class="tag">會考</span></div>
+  <div class="card-foot">
+    <span class="item-count">4 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-18/">
+<a class="issue-card" href="2026-11-18/" data-date="2026-11-18" data-tags="手機/3C|情緒|溝通|動機|會考|睡眠" data-search="2026-11-18 2026 年 11 月 18 日（三） 11 月 18 日（三） 今天 4 則的共同主題：升學壓力下，孩子常常不是不想努力，而是「開始不了」；家長從「管理者」換成「協同作戰的隊友」，把第一步拆得夠小、讓孩子自己選，衝突會少很多。 今晚不說「你要好好讀書」，只陪孩子約一個超小的「暖機動作」（例如翻開講義、看懂一題就好），讓他自己選做哪一題、幾點開始；做到了就具體說一句「你有開始，這很不容易」。 手機/3C 情緒 溝通 動機 會考 睡眠 「我只是希望他為自己努力一次」：國三升學期的 4 個支架 作者描述很多家長的心痛：期待已經降到很低，孩子在模考時依然趴睡、像關機一樣。醫師解釋，這常是執行功能的「任務啟動困難」加上「時間盲」——知道要做卻踩不到油門；手機則是最容易打開的逃生門。文章建議從「單向要求」轉為「協同作戰」：①建立極低門檻的啟動儀式（回家先翻開講義、看懂一題）；②用白板或行事曆把考試範圍拆成每天看得見的「破關任務」；③把「沒收手機」升級為「睡眠與學習保護線」，睡前 30–60 分鐘關螢幕、設備離開臥室；④若作息崩潰、情緒或自我價值明顯惡化、親子對話全面中斷，就該找專業協助，若有自傷念頭請立即求助（1925 安心專線）。 方格子〈悅安・診間筆記〉，悅安身心診所 精神科醫師 瑀安（筆名），2026 年 4 月 「支持我，我會做得更好」：不控制的陪伴，讓孩子作業更撐得住 研究以「自我決定理論」為基礎，比較家長參與作業的方式。結果發現，當家長的參與是「支持自主」——給選擇、說明理由、理解孩子感受，而不是催促、施壓、控制——孩子比較會安排時間、比較能堅持把作業寫完、也比較不容易分心；而這些自我調節能力，正是串起「家長支持」和「作業完成」的關鍵。白話說：一樣是關心作業，用「陪」的比用「管」的更能養出孩子自己的讀書能力。 School Mental Health，2026 年 2 月，Papa 等人，橫斷面研究（義大利 226 個家庭，孩子 10–14 歲） 睡好一點，心情也會好一點：ADHD 青少年的睡眠行為治療 RCT 研究找來 92 位有睡眠困擾的 ADHD 青少年（平均約 14 歲），一半在原本治療之外加上名為 SIESTA 的認知行為睡眠衛生課程。結果加課的組別在「睡眠習慣」、「長期睡不夠的感覺」和「睡眠相關的問題行為」都改善得比較多，憂鬱症狀也下降較多；睡眠習慣的進步在 4 個月後仍維持。研究者提醒，要維持長期效果，可能需要定期「補強」。對升學期的孩子來說，顧好睡眠是情緒和讀書效率的地基。 European Child &amp; Adolescent Psychiatry，2025 年 11 月線上發表，Keuppens 等人（比利時 KU Leuven），隨機對照試驗 孩子下線時大爆炸，常常不是遊戲本身的問題 來賓長期治療青少年玩家，許多是神經多樣性的孩子。他認為遊戲對這些孩子特別有吸引力，因為在遊戲裡「努力一定有回報」，規則公平、可預測，現實生活很少如此。判斷是否有問題，重點不是時數，而是生活其他部分是否還完整：朋友、課業、其他興趣都還在，通常就還好；若整個世界縮到只剩螢幕，才需要更多關注。他也提醒，要孩子下線時的崩潰，常常是因為還沒存檔、劇情卡在一半，或遊戲正在滿足他某種沒說出口的情緒需求，先弄清楚是哪一種，比盯著螢幕時間更重要。 Podcast《Beautifully Complex》第 377 集〈Parenting a Gamer〉，來賓為臨床社工師 Andrew Fishman（LCSW，《Parenting a Gamer》作者），2026 年 9 月">
   <span class="when">2026 年 11 月 18 日（三）</span>
   <h2>今天 4 則的共同主題：升學壓力下，孩子常常不是不想努力，而是「開始不了」；家長從「管理者」換成「協同作戰的隊友」，把第一步拆得夠小、讓孩子自己選，衝突會少很多。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚不說「你要好好讀書」，只陪孩子約一個超小的「暖機動作」（例如翻開講義、看懂一題就好），讓他自己選做哪一題、幾點開始；做到了就具體說一句「你有開始，這很不容易」。</p>
+  </div>
+  <div class="tags"><span class="tag">手機/3C</span><span class="tag">情緒</span><span class="tag">溝通</span><span class="tag">動機</span><span class="tag">會考</span><span class="tag">睡眠</span></div>
+  <div class="card-foot">
+    <span class="item-count">4 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-17/">
+<a class="issue-card" href="2026-11-17/" data-date="2026-11-17" data-tags="手機/3C|情緒|溝通|讀書方法|睡眠|運動" data-search="2026-11-17 2026 年 11 月 17 日（二） 11 月 17 日（二） 今天 4 則的共同主題：孩子放不下手機、坐不下來讀書，常常不是故意作對，而是大腦「卡住」了；與其硬拉，不如幫他鋪一段好下的台階。 今晚在孩子要放下手機前，先約好一個 5 分鐘的「下台階活動」（例如一起投幾顆球、聽一首歌伸展），結束螢幕後直接接上，不說教、不追問剛剛玩了多久。 手機/3C 情緒 溝通 讀書方法 睡眠 運動 關掉螢幕就爆炸？先幫大腦「降速」再轉換 作者觀察到，很多青少年在被要求停止遊戲或短影音的那一刻就大吼、摔門，道歉後下次照樣發生。她認為這不只是叛逆，而是大腦從高刺激突然被切斷的反應，ADHD 孩子感受更強烈。建議包括：用會變色的計時器或倒數，讓時間「看得見」；關掉螢幕後接一個短、好玩、會動身體的真實活動；用聽歌、伸展、洗把臉當作「冷卻橋」；在孩子平靜時一起討論「怎樣停下來比較不會那麼生氣」；每週安排一天全家做別的事；以及父母自己也示範放下手機。 ADDitude，臨床心理師 Leigh Rust（Psy.D.），〈7 Ways to Parent in the Age of Brain Rot〉，2025 年 12 月 睡不好、執行功能弱，會讓網路越用越停不下來；運動有保護作用 研究發現，有 ADHD 症狀的學生比較容易出現網路成癮症狀，而這條路有一部分是透過「失眠」和「執行功能困難」串起來的：睡不好、計畫和自我控制變弱，就更難從網路抽身。有中等或高度身體活動習慣的學生，網路成癮症狀明顯較少。換句話說，顧好睡眠和規律運動，可能是減少沉迷的間接但實在的幫手。 Frontiers in Psychiatry，2026 年 2 月，Liu 等人，橫斷面調查（中國湖南 6 所大學，1,925 名大學生） 「叫他放下手機就像要他的命」：先修關係，再談規則 節目從一封高一家長的投書談起：孩子手機不離手、成績下滑、一被要求放下就咆哮摔門。來賓提醒，真正能自己發展出自律的孩子很少，連大人都常一滑就過了一兩個小時，所以不必責怪自己當初「太信任孩子」。比起再多的嘮叨，更關鍵的是讓孩子自己「覺察」到沉迷的樣子，並看見他可能在用手機掩飾的慌張、孤單或挫折。孩子的厭煩表情，也可以換個角度看成求救訊號；青少年的大腦可塑性很高，關係是可以修復的。 親子天下 YouTube【家庭裡的手機戰爭】特別企劃 EP02，邀請臨床心理師回應家長投書 不是懶，是「卡住了」：認識 ADHD 的啟動困難 很多 ADHD 的人都有這種經驗：明明想做、也知道怎麼做，卻在任務面前完全動不了，最後拿起手機逃開，接著又陷入自責。心理師說明，這是拖延、時間管理、啟動困難加上焦慮撞在一起的結果。第一步是放下羞愧感，因為自責只會讓人更卡。實用方法有兩個：「身體陪伴」（有人在同一個空間做自己的事，幾乎對每個人都有幫助），以及番茄鐘（先做 25 分鐘就好，降低開始的門檻）。 Child Mind Institute，〈What Is ADHD Paralysis?〉，臨床專家 Larisa Litvinov 博士（ADHD 與行為障礙中心資深心理師）">
   <span class="when">2026 年 11 月 17 日（二）</span>
   <h2>今天 4 則的共同主題：孩子放不下手機、坐不下來讀書，常常不是故意作對，而是大腦「卡住」了；與其硬拉，不如幫他鋪一段好下的台階。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚在孩子要放下手機前，先約好一個 5 分鐘的「下台階活動」（例如一起投幾顆球、聽一首歌伸展），結束螢幕後直接接上，不說教、不追問剛剛玩了多久。</p>
+  </div>
+  <div class="tags"><span class="tag">手機/3C</span><span class="tag">情緒</span><span class="tag">溝通</span><span class="tag">讀書方法</span><span class="tag">睡眠</span><span class="tag">運動</span></div>
+  <div class="card-foot">
+    <span class="item-count">4 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-16/">
+<a class="issue-card" href="2026-11-16/" data-date="2026-11-16" data-tags="手機/3C|讀書方法|會考|運動" data-search="2026-11-16 2026 年 11 月 16 日（一） 11 月 16 日（一） 今天 4 則的共同主題：讓孩子「動起來」學習，不論是動身體、動手寫題、還是一起動手訂規則；另外提醒會考應考服務要提早準備文件。 今晚請孩子當一次小老師，用三分鐘教您今天學到的一個重點，您只當好奇的學生、多問一句「然後呢？」，不糾正、不考試。 手機/3C 讀書方法 會考 運動 運動對專注力有幫助，而且有「最低有效量」 整理 40 篇隨機對照試驗後發現，規律運動能改善 ADHD 孩子的執行功能，包括工作記憶、抑制衝動和轉換彈性。身心類運動（如太極、瑜伽）對工作記憶最有幫助，對打類運動（如跆拳道、拳擊）對抑制衝動和轉換彈性效果最好。運動量和效果呈正相關，作者估計要累積到一定的每週運動量才看得到效果，大約相當於每週數小時的中等強度運動（依強度而異）。 Molecular Psychiatry，2026 年 11 月，Hou 等人，系統性回顧與網絡統合分析（40 篇隨機對照試驗，共 1,563 人） 智慧使用不上癮：和青少年一起訂 3C 規則 兒童青少年精神科醫師提醒，對青少年用負面指責規範手機，常常事倍功半又容易起衝突。比較好的做法是先確保睡眠、家庭時間和運動不被擠掉，再和孩子討論：做完該做的事後還剩多少自由時間？想拿來做哪些事？3C 和非 3C 活動各有什麼優缺點？規則要白紙黑字寫下來，結束前 5 到 10 分鐘先提醒，而且父母兩人要說法一致、前後一致。 台灣兒童青少年精神醫學會專欄，陳長聖醫師 讀書就像騎腳踏車，要自己踩上踏板 作者回想自己學生時期靠一遍遍抄課本讀書，花很多時間、效果卻有限。後來發現「拿知識去做點什麼」才讀得進去，提出四個策略：先找出哪幾科用一般方法讀不進去；多寫題目，用訂正來讀書；把自己當老師，不看課本講出重點、自己考自己；教別人。重點是讓注意力有事可做，而不是盯著課本發呆。 親子天下翻轉教育專欄，國小老師大坦誠（本身有 ADHD），2025 年 11 月 會考應考服務：延長作答時間要在報名時一併申請 領有身心障礙證明、經鑑輔會鑑定為身心障礙學生，或因重大傷病嚴重影響應試的考生，可以申請應考服務，例如延長作答時間 20 分鐘。必須在報名時提出，並各繳一份「身分證明文件」（如鑑輔會證明、醫院診斷證明正本）和「審查輔助證明文件」（如 IEP、在校輔導紀錄、心理衡鑑報告），再由考區審查小組決定。實際期限與表件以當年度考區簡章為準。 國中教育會考官方網站（國立臺灣師範大學心理與教育測驗研究發展中心），應考服務申請說明">
   <span class="when">2026 年 11 月 16 日（一）</span>
   <h2>今天 4 則的共同主題：讓孩子「動起來」學習，不論是動身體、動手寫題、還是一起動手訂規則；另外提醒會考應考服務要提早準備文件。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚請孩子當一次小老師，用三分鐘教您今天學到的一個重點，您只當好奇的學生、多問一句「然後呢？」，不糾正、不考試。</p>
+  </div>
+  <div class="tags"><span class="tag">手機/3C</span><span class="tag">讀書方法</span><span class="tag">會考</span><span class="tag">運動</span></div>
+  <div class="card-foot">
+    <span class="item-count">4 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-15/">
+<a class="issue-card" href="2026-11-15/" data-date="2026-11-15" data-tags="情緒|讀書方法|動機" data-search="2026-11-15 2026 年 11 月 15 日（日） 11 月 15 日（日） 今天 4 則的共同主題：孩子一直拖，常常不是懶，而是注意力和情緒卡住了；大人少催一點、多搭一點鷹架，孩子才有機會自己接手。 今晚只提醒一次，然後陪孩子把要做的事寫成一張小清單，問他「哪一項最容易先開始？」。孩子開始動手後，您就退開，不再追問進度。 情緒 讀書方法 動機 拖延和注意力有關，不只是態度問題 整理 11 篇研究後發現，ADHD 症狀越明顯，拖延通常越嚴重，其中「注意力不足」和拖延的關聯最穩定。作者認為背後可能有三個原因：執行功能（計畫、啟動、維持）比較吃力、情緒調節比較困難，以及動機系統對「遠在未來的回報」比較沒感覺。 Research in Developmental Disabilities，2026 年，系統性回顧（11 篇研究，共 2,788 人） 準高一生的同儕陪讀計畫：規劃能力進步，家長插手變少 研究讓剛升高中的 ADHD 學生每週和學長姐一起練習整理書包、使用聯絡簿或計畫本、規劃作業，另外安排 6 次家長課程。一年後，參加的學生比較會整理學習用品、更常用計畫本、更覺得課業是自己的事，家長需要幫忙課業的次數也減少了。研究者認為，把課業責任從家長慢慢交還給孩子，是這個階段很重要的一步。 Journal of Attention Disorders，2026 年 11 月，Margaret Sibley 等人，隨機對照試驗 幫青少年調節情緒的四個方法 ADHD 青少年的情緒常來得又快又強，和家人起衝突的機會也比較多。文章建議家長：和孩子一起列出在家、在學校都能用的「冷靜清單」；先傾聽和同理，不急著講道理或解決問題；顧好吃飯、睡眠和運動；大人自己示範怎麼冷靜。特別提醒：孩子吵到一半說要回房間冷靜，這其實是在練習調節情緒，不是不尊重。 CHADD《Attention》雜誌，Rosanna Breaux 博士（臨床心理學者），2020 年 每天催「快一點」，孩子還是一直拖？ 王意中心理師指出，拖延可能來自專注力不足、缺乏自律，也可能和親子關係有關。越是時時刻刻提醒，孩子越學不會自己管理時間。面對青少年，用分享代替命令，先把關係顧好，才比較找得到拖延的真正原因。 未來親子 Podcast EP44，臨床心理師王意中">
   <span class="when">2026 年 11 月 15 日（日）</span>
   <h2>今天 4 則的共同主題：孩子一直拖，常常不是懶，而是注意力和情緒卡住了；大人少催一點、多搭一點鷹架，孩子才有機會自己接手。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>今晚只提醒一次，然後陪孩子把要做的事寫成一張小清單，問他「哪一項最容易先開始？」。孩子開始動手後，您就退開，不再追問進度。</p>
+  </div>
+  <div class="tags"><span class="tag">情緒</span><span class="tag">讀書方法</span><span class="tag">動機</span></div>
+  <div class="card-foot">
+    <span class="item-count">4 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
-<a class="issue-card" href="2026-11-14/">
+<a class="issue-card" href="2026-11-14/" data-date="2026-11-14" data-tags="動機|家長自我照顧" data-search="2026-11-14 2026 年 11 月 14 日（六） 11 月 14 日（六） 今天 4 則的共同主題：孩子嘴上說「無所謂」時，背後可能卡在哪裡，以及怎麼讓孩子參與決定。 把「你怎麼還沒寫？」換成「現在是哪裡卡住？怎樣會比較做得到？」，再讓孩子自己選一個今晚做得到的小目標。做到了，就具體說出您看到的那個動作。 動機 家長自我照顧 孩子說不在乎課業，怎麼培養動機 ADHD 青少年說「無所謂」，常常是覺得事情太多、不知道從哪開始，或怕追不上。獎勵和懲罰多半只有短期效果；讓孩子有選擇的空間、感覺自己做得到，並知道為什麼要做，比較能帶出自發的動機。 Podcast《Parent Your ADHD Child with Confidence!》，2026 年 9 月 青春期重視價值感與歸屬感 在地臨床心理師說明，ADHD 青少年負責自制的大腦區域成熟得比較晚，所以課業和 3C 自我管理容易卡關，自我評價也常偏低。文件提供「我訊息」和自我提醒工具等具體方法。 高雄市臨床心理師公會衛教 PDF（放在臺中市衛生局網站） 青少年和家長怎麼看藥物與非藥物治療 青少年比較在意治療後實際的感受，例如更專心、覺得疲倦，或擔心被貼標籤；家長比較在意就醫的阻礙和對醫療的信任。研究建議讓青少年本人參與治療決定，比較能持續下去。 BMC Psychiatry，2026 年 6 月 家長壓力從哪裡來 和家長壓力關係較大的，不是 ADHD 症狀本身，而是孩子日常生活受影響的程度，以及家庭整體互動的氣氛。改善家裡的互動方式，也可能讓家長自己輕鬆一些。 PLOS One，2026 年，泰國 Ramathibodi 醫院，127 個家庭">
   <span class="when">2026 年 11 月 14 日（六）</span>
   <h2>今天 4 則的共同主題：孩子嘴上說「無所謂」時，背後可能卡在哪裡，以及怎麼讓孩子參與決定。</h2>
-  <span class="cta">閱讀本期</span>
+  <div class="issue-tonight">
+    <span class="try-label">今晚只試一件事</span>
+    <p>把「你怎麼還沒寫？」換成「現在是哪裡卡住？怎樣會比較做得到？」，再讓孩子自己選一個今晚做得到的小目標。做到了，就具體說出您看到的那個動作。</p>
+  </div>
+  <div class="tags"><span class="tag">動機</span><span class="tag">家長自我照顧</span></div>
+  <div class="card-foot">
+    <span class="item-count">4 則精選</span>
+    <span class="cta">閱讀本期</span>
+  </div>
 </a>
 </div>
+<p class="empty" id="empty" hidden>沒有符合的期數，換個主題或關鍵字試試看。</p>
+<section class="quick-ref" id="quick-ref" aria-labelledby="quick-title">
+  <h2 id="quick-title">今晚只試一件事・速查</h2>
+  <p class="quick-lead">想快速翻過去哪一晚的那一件事，可以從這裡找。</p>
+  <ol>
+<li class="quick-item" data-tags="情緒|溝通|會考|家長自我照顧" data-search="2026-12-01 2026 年 12 月 1 日（二） 12 月 1 日（二） 今天 5 則都在談「看不見的壓力」：離會考還有半年，有 ADHD 特質的孩子嘴上說「還好」，心裡可能比我們以為的更緊繃；大人先穩住自己、少追問分數，孩子才有空間說出來，也才有力氣準備。 今晚只做一件事：不問進度、不問分數，只輕輕說一句「最近考試多，累的話可以跟我說，我都在」，說完就去做自己的事，不追問、不等他回答。 情緒 溝通 會考 家長自我照顧 ADHD 的孩子也會焦慮：看起來「無所謂」，可能是壓力藏起來了 林醫師指出，ADHD 的孩子常常看起來無憂無慮、對成績不太在意，但研究顯示大約每 4 位 ADHD 患者中就有 1 位同時有焦慮症。原因之一是長期在課業、人際上受挫，一般人不太費力就能完成的事，對他們卻要花掉很多時間和自制力，久了就對「能不能做好」失去信心，於是逃避或顯得消極，又常被誤解成偷懶、不負責。焦慮也可能以頭痛、肚子痛、睡不好、一要上台就退縮的樣子出現。文章也提醒，父母本身的壓力和激烈的情緒反應，同樣可能讓孩子更焦慮；若懷疑有焦慮，最好請專業醫師釐清症狀來源，再決定怎麼協助。 亞東紀念醫院《亞東院訊》第 269 期（2022 年 4 月），精神科／心童心智科 林育如醫師〈『注意力不足與過動』的孩子 也會容易焦慮嗎？〉 大型追蹤研究：成績、焦慮憂鬱與 ADHD 症狀彼此相關，憂鬱的訊號要早點看見 研究團隊追蹤上萬名美國孩子，看學校成績、焦慮或憂鬱症狀、ADHD 症狀這三件事怎麼互相影響。結果發現：成績和焦慮憂鬱症狀有關，但成績變差不一定會「接著」讓情緒變差，反過來也一樣；ADHD 症狀則同時和成績、焦慮憂鬱都有關係。值得注意的是，憂鬱症狀較多的孩子，之後的 ADHD 症狀變化也較不理想。作者的結論是：要早一點辨識憂鬱的訊號，避免衍生出更多困難。對家長來說，意思是：孩子若持續悶悶不樂、對原本喜歡的事也提不起勁，這不只是「不想讀書」，值得認真看待。 PLOS One，2026 年 5 月，Visser、Ehm、Brandenburg（荷蘭 Radboud 大學、德國 TU Dortmund 等），使用美國 ABCD 青少年大腦認知發展研究資料（11,867 位孩子，9～10 歲起追蹤四個時間點） 會考前焦慮怎麼辦？先聽、再聚焦可以控制的事，讓成績像「浮球」 文章提醒，青春期孩子就算看起來冷靜，也可能正承受很大的壓力，像「情緒刺蝟」一樣不肯說。焦慮常來自過高的期待、過去考差被責備的經驗，以及被拿來和別人比較。專家建議四件事：一是先傾聽與同理，避免說「想開一點」、「不要想太多」，改問「你是不是覺得壓力很大？」；二是當孩子覺得「一定會考砸」時，陪他想「最壞會怎樣、真的發生了我們怎麼處理」，把焦點拉回複習時程、作息這些可以掌握的事；三是一起練習散步呼吸等正念方法；四是把目標設在比現在高 5%～10% 的範圍，避免「考不好就完了」。也提醒大人先穩住自己：焦躁時先停 90 秒、深呼吸幾次再開口。 親子天下會員中心〈會考前焦慮怎麼辦？父母與孩子如何一起面對這場心理戰？〉（2025 年 5 月發布、2026 年 1 月更新），引述兒童青少年精神科鄭佳益醫師、臨床心理師王意中、心理師黃之盈等人 考試焦慮會讓腦袋「當機」：用練習題、作答計畫和放鬆技巧把控制感找回來 神經心理師指出，焦慮會讓孩子在考試時「想不清楚、判斷不了」，本來會的也像被雲遮住；有 ADHD 或學習困難的孩子本來就容易對學校緊張，考試時更明顯，尤其當他知道自己做題比較慢、時間又有限。降低焦慮可以從準備方式開始：熟悉考試題型、盡量做模擬練習、猜可能會考的題目並實際作答、找出單元的大主題。考試當下也要有「作戰計畫」：卡住的題目先跳過、不要在一題耗太久、用深呼吸或握壓力球讓自己穩下來，並接受「有些題目不會沒關係，往下一題走」。焦慮特別嚴重的孩子，也可能符合延長時間或中途休息等考試服務的條件。 Child Mind Institute（美國兒童心理健康非營利機構），〈Tips for Beating Test Anxiety〉，作者 Rachel Ehmke，臨床專家 Matthew Cruger, PhD、Ken Schuster, PsyD Podcast：孩子說「還好啦，別管我」？陪考不嘮叨、不施壓、不接手 這集談青少年為什麼一被問到學校就關機：他們覺得脆弱，也怕爸媽反應太大，「我很好，考得還行，別管我」就是最常見的回答。來賓指出，大考特別讓人緊張，因為風險高、結果被看見、準備期又很長；爸媽每一次的反應，都會變成孩子下次要不要開口的「範本」。她的建議是：冷靜地聽、問孩子自己的想法，把重點放在過程和努力而不是分數，幫他建立穩定的讀書習慣，也留意大人自己的焦慮，讓孩子在壓力中慢慢長出韌性。節目為英文，可在官網找到這集，或用 Spotify、Apple Podcasts 收聽。 Parenting Teenagers Untangled Podcast（主持人 Rachel Richards），〈School Stress and Exams: The Secret to Parents Helping Teens and Tweens Thrive〉，來賓 Katharine Radice（《The Parent&#x27;s Guide to Exam Stress》作者），2026 年 6 月 17 日，約 49 分鐘">
+  <a href="2026-12-01/">
+    <time datetime="2026-12-01">12 月 1 日（二）</time>
+    <p class="ref-text">今晚只做一件事：不問進度、不問分數，只輕輕說一句「最近考試多，累的話可以跟我說，我都在」，說完就去做自己的事，不追問、不等他回答。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="讀書方法|時間感" data-search="2026-11-30 2026 年 11 月 30 日（一） 11 月 30 日（一） 今天 5 則都在談「時間」：ADHD 的孩子對時間的感覺本來就比較模糊，催他「快一點」不如把時間變成看得見的東西：時鐘、倒數、歌單、往回排的日曆，再陪他比一比「我以為要多久」和「實際花了多久」。 今晚只做一件事：開始寫一份作業前，輕鬆問孩子一句「你猜這份要多久？」，把他的答案和開始時間寫在便利貼上；寫完再一起看實際花了幾分鐘。猜錯也不糾正，只說「好，下次我們就知道了」。 讀書方法 時間感 不是故意拖：研究發現 ADHD 孩子對「過了多久」的感覺比較不準 香港大學團隊整合 27 篇研究後發現，有 ADHD 的兒童和青少年在判斷時間長短時，比同齡孩子「不夠準」也「比較不穩定」，而且更傾向把時間估得比實際長。換用不同的計時作業、用看的或用聽的，結果都差不多。這給爸媽一個重要的提醒：孩子說「我才玩一下下」、「等一下就去寫」，很可能不是在敷衍，而是他對時間流逝的感覺本來就比較模糊。與其責怪他「沒有時間觀念」，不如幫他把時間放到眼睛看得見的地方。 Journal of Attention Disorders，2022 年（2020 年線上發表），Zheng、Wang、Chiu、Shum（香港大學），統合分析（27 篇研究，1,620 位 ADHD 兒童青少年、1,249 位對照組） 下午要出門，整個早上什麼都做不了？認識青少年的「等待模式」 作者整理青少年「時間盲」常見的四種樣子：看起來不著急、事情快來不及才恐慌、從好玩的事轉到無聊的事特別難，以及「等待模式」：知道晚一點有行程（例如看牙醫），就算還有好幾個小時，也很難開始做任何事。她建議：家裡多放時鐘、用顯示剩餘時間的倒數器；計畫時預設多留約 30 分鐘緩衝；把「10 分鐘」換成「大約三首歌」，做幾個不同長度的歌單；任務切小塊，只要求做一段時間或做到一半就可以收起來；設一個「出發鬧鐘」，鬧鐘響之前可以先不去想後面的行程。長期作業則鼓勵「每天碰它一下」，讓遠方的期限不再那麼抽象。 ADDitude，臨床心理師 Suzanne Allen（Psy.D.），〈Is Your Teen Stuck in ADHD Waiting Mode?〉，2026 年 7 月 1 日更新 「你猜要多久？」：先估再對照，用不帶評價的方式建立時間感 文章指出，拖拉常被誤認為沒動機，其實和 ADHD 對時間的感知較弱有關：對孩子來說，時間好像只分成「現在」和「不是現在」，遠方的期限要等到變成「現在」才會動起來。建議的練習之一是「預估任務時間」：開始前問孩子「你覺得這份作業要多久？」，就算他估得太少也先不糾正，讓他實際做做看，再一起看預估和實際的落差，討論哪裡特別花時間（分心、找不到課本、沒看清楚題目）。下次就用「上次類似的作業大概花了 15 分鐘，你覺得這次要多久？」來回顧。文章的例子是國小孩子，但「先估、再做、再對照」的方法同樣適合國中生。 安兒康小兒專科診所（台北市松山區）衛教文章，〈時間管理〉，參考 Peg Dawson 與 Richard Guare《Executive Skills in Children and Adolescents》等資料 大範圍複習怎麼排？從截止日往回填，連家庭活動也要放進去 這份給老師的教學模組把時間管理拆成三步：估計時間、安排時間、監控時間表。大作業先拆成小步驟，替每一步估時間；比起單純把時間加總，更好的做法是拿日曆「從截止日往回排」，並且預留意外的緩衝，把社團、球隊練習、家庭旅行這些外部行程也放進去，孩子才會知道真正該從哪一天開始。每週或每日的時間表裡，要有固定的讀書時段、讀一小時後短暫休息、休閒活動，以及「分幾個晚上準備考試，而不是前一晚臨時抱佛腳」。模組也提醒：只把計畫表交給孩子通常沒用，大人需要說明為什麼、示範怎麼用、陪著練習、常常檢查。 美國范德堡大學皮博迪教育學院 IRIS 中心（美國教育部特殊教育計畫辦公室資助），學習策略教學模組繁體中文版〈第 7 頁：時間管理〉 Podcast：孩子總是低估作業要花多久？教他「估時間」的實用方法 這集專家講座針對「孩子長期低估作業要花多久、專案一變複雜就當機，最後焦慮、哭泣或遲交」的情況，談為什麼 ADHD 學生的時間管理和其他執行功能困難會變成「抗拒寫作業」，以及怎麼教孩子練習估時間、用視覺提示、計時器和計畫表、把作業拆成小段、建立容易開始的寫作業環境，還有孩子跟不上時，家長可以怎麼和老師溝通。講者在公立學校體系服務超過 30 年，長期和學習障礙、情緒行為障礙的學生工作。節目內容為英文，可在網頁上直接收聽或用 Podcast App 下載。 ADDitude Podcast #576〈Beat The Clock: Time Estimation and Management Help for Students with ADHD〉，講者 Beverley Holden Johns（學習與行為顧問、特殊教育著作 23 本），2025 年 9 月首播">
+  <a href="2026-11-30/">
+    <time datetime="2026-11-30">11 月 30 日（一）</time>
+    <p class="ref-text">今晚只做一件事：開始寫一份作業前，輕鬆問孩子一句「你猜這份要多久？」，把他的答案和開始時間寫在便利貼上；寫完再一起看實際花了幾分鐘。猜錯也不糾正，只說「好，下次我們就知道了」。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="手機/3C|動機" data-search="2026-11-29 2026 年 11 月 29 日（日） 11 月 29 日（日） 今天 5 則都在談「約定」：ADHD 的大腦偏好小而立刻的回饋，所以獎勵要具體、即時、做得到；規則事先和孩子一起講好、全家一致執行，臨場只說兩句話，就能少掉很多每晚重新談判的爭吵。 今晚只做一件事：和孩子講好一個「做完馬上兌現」的小約定，例如「先完成 20 分鐘的數學，就有 15 分鐘自由用手機」；他做到的當下就兌現，並具體說一句「你剛剛自己開始，而且寫完了」。 手機/3C 動機 為什麼「撐到週末再獎勵」常常沒用？ADHD 的大腦更偏好「小而立刻」 研究團隊整合 37 組比較後發現，有 ADHD 的人比一般人更常選「小但立刻拿到」的獎勵，而不是「大但要等」的獎勵，效果量屬於小到中等。還有一個很實用的發現：當獎勵是「真的拿得到」而不是「假設的」，這個差異幾乎加倍。作者認為，這和 ADHD 對「等待」特別難受、以及「說說而已」的獎勵比較提不起勁有關。換句話說，孩子不是不在乎成果，而是遠在天邊的獎勵（會考、下個月的禮物）對他的大腦來說太模糊。 Journal of Attention Disorders，2021 年（2018 年線上發表），Marx、Hacker、Yu、Cortese、Sonuga-Barke，統合分析（37 組比較、3,763 位受試者，其中 53% 有 ADHD） 集點獎勵只撐兩天？問題常出在四個細節 很多爸媽說「獎勵試過了，沒用」，醫師拆解常見的失敗原因：第一，目標太模糊，「要乖」「認真一點」孩子不知道怎麼做，要改成動詞句，例如「晚上八點前收好書包」。第二，獎勵太遠，要小而不斷，最好做完當下就給。第三，難度要讓孩子花七、八成力氣就做得到，一次不要放太多目標。第四，全家要一致，不能一個嚴格、一個放水。執行後每個月檢討一次，養成習慣兩、三個月後再換新目標。 信昕診所（新北市蘆洲）衛教文章，〈集點獎勵對ADHD有用嗎？來看獎勵法常見的誤解〉 給大孩子的點數制：點數只加不扣，吵起來先各自離開幾分鐘 梅約診所的家長手冊建議，對大孩子和青少年，點數制比貼紙更合適：和孩子一起列出 3 到 4 個最想看到的行為，以及 5 到 10 個可以兌換的權利（手機或電腦時間、和朋友出去、零用錢、特別活動）。幾個關鍵規則：點數在孩子第一次被提醒就做到時給；犯錯時不扣已經賺到的點數，另用其他後果處理；小獎多給、立刻給，比久久才一次大獎更有用。手冊還特別給青少年一個版本的「暫停」：談話變激動時，提議大家都先離開幾分鐘冷靜，不是處罰，是讓雙方準備好再談。 Mayo Clinic Children&#x27;s Center 家長衛教手冊，〈Encouraging Good Behavior in Older Children and Teens: A Practical Guide for Parents〉（MC6378） 太寬或太嚴都會吵：訂一條孩子看得懂、全家一起守的手機規則 心理師從辯證行為治療（DBT）的角度指出，很多家庭在手機問題上卡在兩個極端之間擺盪：有時整天放著不管，有時一爆發就斷網、沒收。孩子因此找不到一條清楚可依循的線。建議是「訂明確的規則，始終如一地執行；也願意就某些問題協商，不要只用處罰互動」。規則要談清楚能用手機做什麼、何時、何地、多久，而且最好是全家一起守的，例如晚上十點後不用、吃飯不滑。讓孩子說出他在哪些情境真的需要手機，再一起討論。文章也提醒：如果孩子在衝突中說出要傷害自己的話，一定要認真看待，必要時尋求專業協助。 臺北市政府自殺防治中心「好文分享」，陳柏任諮商心理師，〈親子溝通的困境—談青少年的手機使用之親子互動〉 「再五分鐘！」時別接球：兩句話說完界線，協商留到冷靜時 孩子在防禦狀態時，大人講越多道理，孩子越能抓到語病來辯，焦點就從「去寫功課」變成「誰吵贏」。作者建議「兩句話結束法」：第一句表達理解與規則（「我知道你還想看，但現在是約好的功課時間」），第二句說清楚行動（「請關掉，進房開始」），說完就溫和離開，不回應後續的碎念。孩子對規則有意見是正常的，但不要在情緒當下即興談判，而是約一個冷靜的時間（例如週末早餐）請他提出具體的替代方案。文章以國小中高年級為例，同樣適用於國中生。 親子天下，黃慧瑜（小魚老師），〈青春期孩子愛頂嘴？五大親子心法建立溝通界線〉，2026 年 9 月 16 日">
+  <a href="2026-11-29/">
+    <time datetime="2026-11-29">11 月 29 日（日）</time>
+    <p class="ref-text">今晚只做一件事：和孩子講好一個「做完馬上兌現」的小約定，例如「先完成 20 分鐘的數學，就有 15 分鐘自由用手機」；他做到的當下就兌現，並具體說一句「你剛剛自己開始，而且寫完了」。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="讀書方法|家長自我照顧" data-search="2026-11-28 2026 年 11 月 28 日（六） 11 月 28 日（六） 今天的主題是「先穩住大人，再談孩子的專注」：認識安靜型的分心不是懶，看看正念對家長和青少年的研究證據，也誠實看一個沒有成功的執行功能課程，提醒我們技巧要放進日常生活才會長出來。 今晚只做一件事：在開口提醒孩子之前，先停下來做三次慢慢的呼吸，問自己一句「我現在想要的是吵贏，還是讓他願意動起來？」再決定要不要說。 讀書方法 家長自我照顧 「明明很聰明，就是太粗心」？安靜型的分心，不是懶散 精神科醫師提醒，分心型 ADHD 的孩子不吵不鬧，常被誤會成「不努力、少根筋」。常見三個特徵：做枯燥、重複的事很難撐久，一點聲音就分心；時間管理和規劃卡關，容易忘東忘西、一直拖；但遇到超有興趣的事（例如遊戲）反而會「過度專注」，很難轉移，於是大人更容易以為「他不是不能，是不想」。長期被誤解，比較容易出現焦慮、低自尊。醫師建議除了醫療協助，也要用番茄鐘分段、把大任務拆小、視覺化行事曆來搭生活鷹架。 臺北市政府衛生局新聞稿，臺北市立聯合醫院中興院區精神科主任蔣立德，〈別再誤把分心當懶散 分心型ADHD 不吵鬧的隱形掙扎者〉，2026 年 11 月 26 日 爸媽每天 5 分鐘正念練習，四週後壓力明顯下降 研究把 98 位 ADHD 孩子的家長隨機分成兩組，一組參加四週、每週一次 90 分鐘的線上正念教養課，加上每天 5 分鐘在家練習和手機提醒；另一組照常看診。結果上課組的教養壓力明顯下降，兩個月後仍然維持；家長也覺得孩子的分心和過動在課程剛結束時有減少。對孩子的對立反抗行為則沒有明顯差別。重點是：門檻很低的每日小練習，大多數家長都做得到，而且先受益的是大人自己。 Mindfulness 期刊（Springer），Phasuke 等人，泰國 ADHD 家長線上正念教養隨機對照試驗，2026 年 9 月 16 日 正念對 ADHD 孩子有小到中度幫助，年紀大一點的效果更明顯 研究團隊整理了 17 篇、近三千名孩子的隨機對照試驗，發現正念練習在分心、衝動、執行功能和課業任務表現上都有小到中度的改善。有兩個對青少年家庭很有意思的發現：平均年齡超過 10 歲的研究效果比較大；練習時數越多，衝動方面的改善也可能越明顯。不過作者也提醒，研究品質參差，還需要更大型、更嚴謹的研究。 Frontiers in Psychology，Liu 等人，〈兒童與青少年 ADHD 的正念介入：隨機對照試驗的貝氏統合分析〉，2026 年 3 月 11 日 七週的執行功能課程沒有額外效果：技巧要「練在生活裡」 目標管理訓練（GMT）是教青少年在做事前「停一下、確認目標、拆步驟、檢查進度」的課程。研究讓 116 位平均 14.7 歲的 ADHD 青少年，隨機分成「一般門診照護＋七週團體課（另有家長和老師場次）」或「只有一般門診照護」。12 週後，執行功能、ADHD 症狀和生活功能，兩組都沒有明顯差別。這提醒我們：一門好課本身不一定夠，策略要在每天真實的場景反覆練、有人提醒，才比較可能變成習慣。 PMC 開放取用，Dyresen 等人，挪威多中心隨機對照試驗〈青少年 ADHD 的目標管理訓練（GMT）〉，2026 年">
+  <a href="2026-11-28/">
+    <time datetime="2026-11-28">11 月 28 日（六）</time>
+    <p class="ref-text">今晚只做一件事：在開口提醒孩子之前，先停下來做三次慢慢的呼吸，問自己一句「我現在想要的是吵贏，還是讓他願意動起來？」再決定要不要說。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="手機/3C|情緒|溝通|讀書方法|家長自我照顧" data-search="2026-11-27 2026 年 11 月 27 日（五） 11 月 27 日（五） 今天 4 則都在談「怎麼說」：用一個輕鬆的暗號幫大家換個語氣、用 GIVE 先接住情緒再談功課，再看研究怎麼說自尊與自我控制和遊戲停不下來的關係，最後用幾個執行功能小工具，把嘮叨換成孩子自己做得到的下一步。 今晚只做一件事：如果孩子回家想先滑手機、不想碰功課，先用溫和的語氣問一句「今天好像很累？發生什麼事了？」，認同他的感受，話尾不接「但是」；聽完再一起商量，是先吃點東西、還是休息十分鐘再開始。 手機/3C 情緒 溝通 讀書方法 家長自我照顧 一句「TOV」，讓吵架前多一次「重說一遍」的機會 Saline 博士觀察到，ADHD 家庭裡很多爭吵不是內容出了問題，而是語氣一下子衝上來，大人小孩都一樣。孩子往往聽不出自己說話的口氣，對批評又特別敏感，直接糾正常常適得其反。她的方法叫 TOV（Tone Of Voice，語氣）：先在平靜時跟全家說好，覺得對方語氣需要調整時，就說「TOV」，給對方一兩分鐘換個說法重來；如果還是做不到，就照事先講好的時間各自休息（多半十到十五分鐘就夠）。當孩子真的放低音量、換了用詞，大人要接住新的說法繼續談，事後再謝謝他的努力。她也提醒：孩子也可以對大人喊 TOV，大人要能笑著承認自己可以做得更好；而且一天用一次左右就好，用太多會失去意義。另一個搭配工具是 TBD（Take Back of the Day），每天一次機會，讓說出難聽話的人自己收回。 CHADD《Attention》雜誌，臨床心理師 Sharon Saline 博士，〈ADHD and Family Conflict: How to Reduce Verbal Aggression〉，2024 年 4 月 想叫孩子先寫功課？用 GIVE 先顧關係，用 STOP 先顧自己 文章介紹三個從辯證行為治療借來的溝通技巧。其中 GIVE 很貼近每天的場景：孩子放學心情很差、只想先用螢幕，大人希望他先寫功課。GIVE 是溫和（Gentle）、表達關心（Interested）、認同感受（Validating）、輕鬆的態度（Easy）：先用溫和的語氣問「今天好像過得很辛苦，發生什麼事？」，認真聽；再說出「難怪你現在不想寫功課」，這是認同感受，不等於答應給螢幕，而且要避免馬上接「但是」。氣氛鬆下來後，比較容易一起想出雙方都能接受的辦法，例如先吃點心或散步一下再開始。當大人自己已經氣到「看見紅色」時，就用 STOP：停下、退一步深呼吸、觀察現場和自己、再有意識地決定下一步。Reinhold 博士說，大人怎麼做，孩子就會學怎麼做。 Child Mind Institute，Michelle Shih 撰文，臨床專家 Julie Reinhold 博士（該院 DBT 計畫共同主任），〈DBT for Parents〉，2026 年 7 月更新 遊戲停不下來，和自尊、自我控制的關係比教養風格更明顯 研究者在泰國一家醫院的兒童青少年精神科門診，調查了 130 位 12 到 15 歲的 ADHD 青少年和他們的主要照顧者。結果有 11% 符合遊戲成癮，另外 34% 屬於高風險。有意思的是，照顧者的教養風格（不論偏正向或偏負向）和遊戲成癮之間，沒有看到顯著的直接或間接關聯；真正和遊戲成癮程度明顯相關的，是孩子自己的自尊和自我控制，兩者越高，遊戲成癮程度越低。作者建議，幫助這些孩子時可以把重點放在培養自尊與自我控制，並鼓勵家長一起參與。對家長來說，這提醒我們：除了訂規則，讓孩子在生活裡多一點「我做得到」的經驗，可能也同樣重要。 Journal of the Psychiatric Association of Thailand；Hemthuwanon、Prasartpornsirichoke、Ratanajaruraks（泰國朱拉隆功大學醫學院精神科），〈Prevalence and Association of Primary Caregivers&#x27; Parenting Styles with Gaming Addiction in Adolescents with ADHD〉，2026 年 9 月 不是沒動力，是執行功能在卡關：七個環節各有小工具 這份圖文整理指出，ADHD 青少年的動機忽高忽低，執行功能的落後是重要原因之一；文中提到 ADHD 孩子的執行功能發展大約晚三年，所以需要比同齡人更多的外在支持。它把「沒動力」拆成七個環節，各給幾個小方法：啟動困難就把任務拆小；時間感弱就用看得見時間流逝的計時器、從截止日往回排；組織困難就建立固定位置和流程，讓孩子「用看的，不用記的」；排優先順序時分清「急」和「重要」；專注撐不久就訂清楚的螢幕規則、設實際可行的工作時段、讓孩子自己選先做簡單還是困難的；堅持到底則要一起訂出做得到的目標，並先問好「你希望我怎麼提醒你回來繼續」。最後的「後設認知」，是用開放式問題讓孩子自己想：任務是什麼？第一步做什麼？分心了怎麼辦？ ADDitude 編輯部，〈7 Executive Functioning Deficits That Deflate Motivation for Teens with ADHD〉，2025 年 10 月更新">
+  <a href="2026-11-27/">
+    <time datetime="2026-11-27">11 月 27 日（五）</time>
+    <p class="ref-text">今晚只做一件事：如果孩子回家想先滑手機、不想碰功課，先用溫和的語氣問一句「今天好像很累？發生什麼事了？」，認同他的感受，話尾不接「但是」；聽完再一起商量，是先吃點東西、還是休息十分鐘再開始。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="情緒|溝通|讀書方法|家長自我照顧" data-search="2026-11-26 2026 年 11 月 26 日（四） 11 月 26 日（四） 今天 4 則從「爆炸的那一刻」談到「平常的書桌」：先懂情緒失控背後的多重原因、學會先降溫再溝通，再用讚美努力和一套簡單的整理系統，讓讀書少一點拉扯、多一點「我做得到」。 今晚只做一件事：如果對話開始升溫，先平靜地說「我們先各自冷靜十分鐘，等一下再談」，然後自己先離開現場；十分鐘後回來，只談一件事。 情緒 溝通 讀書方法 家長自我照顧 一言不合就暴怒？先降刺激、再溝通，界線和陪伴要一起給 林健禾醫師先替很多家長卸下一個擔心：ADHD 不等於暴力，大部分孩子不會出現攻擊行為。青少年情緒失控通常是好幾件事疊在一起：想要自主和家裡規範的拉扯、長期負向的互動、憂鬱等情緒困擾，以及 3C 使用和家規的衝突。ADHD 讓大腦的「煞車」比較慢，遇到等待、挫折時比較難及時踩住，但這不是品格問題。醫師的建議很實際：平時就把作息、3C 規則講清楚，哪些可以商量、哪些是底線；真的吵起來時，持續講道理沒什麼用，大人可以先離開、換個空間或換另一位家人接手，等雙方都降溫了再談。如果衝突已經威脅到安全，就要尋求醫療或其他專業協助。 良醫健康網，林勻熙採訪奇美醫學中心精神醫學部部長林健禾醫師，〈一言不合就暴怒？醫揭「青少年情緒失控6大可能因素」〉，2026 年 10 月 22 日 幫孩子學會調節情緒，爸媽要先學、先練 這篇回顧整理了能幫 ADHD 孩子和青少年調節情緒的心理治療方法，像認知行為治療、辯證行為治療（DBT）技巧、正念，以及專為 ADHD 青少年家庭設計的 RELAX 方案。研究者指出，情緒調節困難幾乎是 ADHD 的核心特徵之一，就算專注力改善了，情緒問題常常還在。有效的方案有一個共同點：把爸媽一起拉進來。以 RELAX 為例，爸媽比孩子早一週先學情緒調節和溝通技巧，之後親子再一起練習處理衝突；兩個前導研究都看到孩子的情緒失控減少、爸媽更能用支持的方式回應。作者也提醒，這些方法還需要更嚴謹的隨機對照試驗來確認。 Brain Sciences；Breaux 等人（美國維吉尼亞理工大學兒童研究中心），〈Review of Emotion Regulation Psychosocial Interventions for Children and Adolescents with ADHD〉，2026 年 5 月（DOI 10.3390/brainsci16060560） 讚美「努力」而不是「分數」，並給大一點的孩子多一點空間 孩子看起來「沒動力」，第一步是先想想有沒有東西擋在前面，例如專注困難、焦慮或學習上的卡關。接著，大人的參與很重要，但對青少年要拿捏：問太多會像審問，不如也分享自己一天的事，讓它變成聊天。如果一直盯著功課，孩子反而更抗拒，親子關係也會被拖累。專家建議把讀書拆成小段，每完成一段就有個小休息當獎勵；讚美要放在「卡住時還願意撐下去」「願意試試沒把握的題目」，而不是輕鬆拿到的高分。對大一點的孩子，偶爾把功課和他自己想要的未來連起來，也會讓努力變得比較有意義。 Child Mind Institute，Danielle Cohen 撰文，臨床專家 Laura Phillips、Ken Schuster、Kristin Carothers，〈Strategies to Motivate Kids to Study〉 整理書包、記好作業、排好計畫：國中生的 HOPS 組織訓練 HOPS 是一套專為 ADHD 國中生設計的「讀書整理術」：教孩子整理書包和講義夾、把作業和考試正確記在聯絡簿或計畫表上，再把大作業、大考拆成小步驟排進日程。孩子每達成一個具體目標就累積點數換獎勵，目標是慢慢把提醒和檢查的工作交還給孩子自己。家長也會參加兩次會談，學習怎麼檢查、怎麼給點數。隨機分組研究發現，參加 HOPS 的孩子在家長評估的整理能力、計畫能力和完成作業的行為上，都比等待組進步得多，而且三個月後還維持著。 School Psychology Review；Langberg、Epstein、Becker 等人，〈Evaluation of the Homework, Organization, and Planning Skills (HOPS) Intervention for Middle School Students with ADHD〉，2012 年（PMID 25355991）">
+  <a href="2026-11-26/">
+    <time datetime="2026-11-26">11 月 26 日（四）</time>
+    <p class="ref-text">今晚只做一件事：如果對話開始升溫，先平靜地說「我們先各自冷靜十分鐘，等一下再談」，然後自己先離開現場；十分鐘後回來，只談一件事。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="手機/3C|溝通|睡眠" data-search="2026-11-25 2026 年 11 月 25 日（三） 11 月 25 日（三） 今天 4 則都繞著「手機」：先看懂孩子在手機裡得到什麼、用三個指標判斷是不是真的失控，再用環境設計取代嘮叨，最後守住晚上十點這條線，讓睡眠和隔天的專注一起回來。 今晚只做一件事：不要喊「別再滑了」，找個輕鬆的時候好奇地問一句「你最近在玩（看）什麼？哪裡最好玩？」只聽，不評論、不訂規則。 手機/3C 溝通 睡眠 爸媽看見「工具」，孩子看見「自己的空間」：手機衝突的真正落差 為什麼每次叫孩子放下手機，最後都吵起來？作者認為核心是「世界觀的落差」：大人把手機當成一個工具，孩子卻把它當成和朋友相處、表達自己的生活空間，被突然禁止或沒收，感覺像個人世界被闖入。大人有時又前後不一，一邊說「要學數位能力」，一邊罵「玩遊戲浪費時間」，孩子摸不清界線，就更容易反抗、偷用或說謊。作者建議先了解孩子怎麼用手機，再一起訂「全家都遵守」的規則，並把理由說清楚。 未來親子，摘自金碩宰《大腦比你先決定！》（幸福文化），〈愈管手機，親子關係反而愈僵？〉，2026 年 11 月 25 日 用得久不等於成癮：心理學者的「失能、失控、戒斷」三指標 柯慧貞老師提醒，判斷孩子是不是手機成癮，不能只看時間長短，而要看三件事：一是「失能」，學業、作息、健康已經明顯受影響；二是「失控」，明知不好、也想少用，卻停不下來；三是「戒斷或耐受」，停用時非常焦躁、痛苦，而且需要越用越久才滿足。她也提醒，在管之前，先想想孩子在網路上得到了什麼：成就感、快樂、自主感。如果大人只看到壞處，孩子會覺得「你根本不懂我」，溝通就會失效。 親子天下，親師關鍵字 Podcast EP.85 專訪亞洲大學副校長柯慧貞（網路成癮防治心理學者），2026 年 11 月 3 日更新 別跟螢幕比意志力：用「環境設計」和「先做完再解鎖」取代嘮叨 作者說，遊戲和 App 常用「不確定什麼時候會中獎」的獎勵設計（像抽卡、下一局可能更好），對本來就在找多巴胺的 ADHD 大腦特別有吸引力，所以停不下來不是品格問題。與其每天提醒、談判，不如把力氣放在環境：某個時間之後螢幕放到公共區域、裝置一律在房間外充電；再建立「先做完該做的，螢幕才開放」的固定規則，每天一樣，讓結構替大人說話。文中也提到延後給手機的倡議，但對已經有手機的國中生，可以先從充電位置和解鎖順序做起。 ADDitude，Michael McLeod（GrowNOW ADHD 創辦人、《The Executive Function Playbook》作者），〈Why Kids with ADHD Get Stuck in the Screen-Time Loop〉，2026 年 11 月 14 日更新 晚上十點後多滑的每一分鐘，幾乎都從睡眠裡扣掉 這份研究不是靠孩子自己回答，而是用手機 App 自動記錄使用時間、用手環量睡眠，累積了七千多個晚上的資料。結果發現：同一個孩子在晚上十點後比平常多用手機的那幾晚，入睡時間明顯延後，總睡眠也變短；每多用一分鐘，大約晚睡將近一分鐘。而且越晚用，影響越大；睡前最後幾分鐘還在滑，入睡後前半小時也比較容易醒來。研究者認為，減少晚間、尤其是十點以後的使用，可能對睡眠有幫助。 JAMA Pediatrics；Zhao、Hale、Christakis，〈Evening Phone Use and Sleep Outcomes Among Youth〉，2026 年 10 月（DOI 10.1001/jamapediatrics.2026.4902），美國 ABCD 研究 425 位約 15 歲青少年">
+  <a href="2026-11-25/">
+    <time datetime="2026-11-25">11 月 25 日（三）</time>
+    <p class="ref-text">今晚只做一件事：不要喊「別再滑了」，找個輕鬆的時候好奇地問一句「你最近在玩（看）什麼？哪裡最好玩？」只聽，不評論、不訂規則。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="手機/3C|情緒|讀書方法|會考" data-search="2026-11-24 2026 年 11 月 24 日（二） 11 月 24 日（二） 今天 4 則的共同主題：孩子「卡住」、「停不下來」，很多時候不是態度問題——是情緒那道牆、家裡的螢幕習慣和讀書方法在推著他走；大人調整環境和方法，比加大音量更有用。 今晚只做一件事：孩子對著作業發呆時，別催「快點寫」，改問一句「第一步是什麼？我陪你把第一題看完。」陪他跨過開頭就好。 手機/3C 情緒 讀書方法 會考 坐在書桌前 20 分鐘一個字都沒寫？他可能卡在「可怕之牆」前面 作者把孩子面對作業時那股說不出的焦慮、害怕失敗、覺得好累的情緒，稱為一道「可怕之牆」。ADHD 孩子的執行功能比較吃力、過去又累積了不少挫折，這道牆特別高。很多爸媽把「遲遲無法開始」誤會成反抗，於是要嘛盯得更緊，要嘛乾脆幫太多，兩種都無法讓孩子長出自己的力氣。作者建議三步：先處理情緒（大人也先穩住自己，承認「這真的很煩」，同時說清楚事情還是要做）；把「要交出什麼」講清楚；把任務切成很小的步驟，陪孩子做完第一步，之後讓他自己接手。把「牆」當成共同的敵人，而不是把孩子當成問題。 ADDitude，Brendan Mahan（教育碩士、ADHD 教練），〈Scaling the Wall of Awful〉，2026 年 11 月 11 日更新 爸媽的螢幕習慣，一兩年後會反映在孩子的打電動時間上 研究追蹤了七千多位青少年，看爸媽的「螢幕教養方式」和孩子一到兩年後打電動的關係。結果發現：爸媽自己常用螢幕、吃飯時開著螢幕、房間裡有螢幕，或用螢幕當獎懲工具（例如「乖就讓你玩」「不乖就沒收」），孩子之後的電玩時間比較長；而爸媽有留意、有和孩子約定限制的家庭，孩子之後打電動比較少，玩限制級遊戲的機會也比較低。研究者的結論是：大人參與和以身作則，對孩子的電玩習慣有影響。 World Journal of Pediatrics；Nagata 等人，美國 ABCD 青少年腦發展研究 7,407 位約 13 歲青少年的追蹤分析（DOI 10.1007/s12519-025-01009-y，PMC12871385） 準備會考：「自己考自己」比再讀一遍有效，對 ADHD 學生也一樣 研究比較了 36 位 ADHD 大學生和 36 位一般大學生，讓他們用兩種方式記東西：一半一直重讀，一半反覆「蓋起來自己考」。結果所有人都是「自己考自己」記得比較好，ADHD 學生也一樣受益。不過，沒有服藥的 ADHD 學生整體表現較低，研究發現他們在讀的當下比較少用「深度」的方法（例如和舊知識連結、自己用話解釋）。意思是：自我測驗很值得用，但最好搭配讀的時候就先理解、整理，效果才會更完整。 Frontiers 期刊；Minear、Coane 等人，〈Is practice good enough? Retrieval benefits students with ADHD…〉（PMC10397724） ADHD 是「神經多樣性」還是需要治療？台灣兒心醫學會說：兩者不衝突 最近網路上流傳「ADHD 不該被當成疾病」的說法，學會出面說明：尊重每個人大腦的差異（神經多樣性）是對的，但當症狀已經造成明顯的痛苦、影響學業、人際和生活時，診斷和治療就有必要。診斷不是貼標籤，而是讓孩子能拿到醫療、特教和考試調整等資源。文章也提到，有些人到國高中甚至成年才被診斷，終於明白多年來被罵「懶、拖、不積極」其實有原因，反而鬆了一口氣。醫療介入和學校、家庭的環境調整，應該相輔相成。 台灣兒童青少年精神醫學會官方聲明，王亮人（高雄長庚醫院精神部主任）、林健禾理事長（奇美醫學中心精神醫學部部長），2026 年 11 月">
+  <a href="2026-11-24/">
+    <time datetime="2026-11-24">11 月 24 日（二）</time>
+    <p class="ref-text">今晚只做一件事：孩子對著作業發呆時，別催「快點寫」，改問一句「第一步是什麼？我陪你把第一題看完。」陪他跨過開頭就好。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="手機/3C|情緒|動機|會考" data-search="2026-11-23 2026 年 11 月 23 日（一） 11 月 23 日（一） 今天 4 則的共同主題：國三孩子的動機不是「有或沒有」，而是被壓力、手機和家裡的氣氛一點一點推著走——大人能做的，是讓寫作業的時光少一點火藥味、多一點「我們一起」。 今晚只做一件事：孩子坐下來寫功課時，你只負責讓氣氛輕鬆——帶一杯飲料或一盤水果過去，說一句「辛苦了」就離開，不檢查、不問進度。 手機/3C 情緒 動機 會考 從國二升高一，ADHD 孩子的讀書動機每一分都更「值錢」 研究者從國二（八年級）開始追蹤一群 12 到 14 歲的孩子，大約一半有 ADHD，一路看到升上高中。結果發現，有 ADHD 的孩子在每個時間點的讀書動機都比較低；但從國中進高中這段，所有孩子的動機都在往下掉，沒有 ADHD 的孩子反而掉得更快。關鍵是：對 ADHD 的孩子來說，不論是「自己覺得有意思」的內在動機，還是「為了獎勵或目標」的外在動機，都和成績、作業表現有關。研究者提醒，目前很多做法偏重外在獎勵，也要想辦法培養孩子的自主感和內在動機。 Journal of Child Psychology and Psychiatry，2023 年；Smith、Flax、Becker、Langberg，美國 302 位八年級學生長期追蹤（PMID 37164935，DOI 10.1111/jcpp.13815） 陪寫作業，次數不是重點，大人的「心情」才是 這項研究想知道：孩子注意力不足、過動的症狀越明顯，為什麼成績常常越吃虧？結果發現，其中一條路徑是「寫作業時家長的正向情緒變少了」——孩子症狀越明顯，家長陪寫功課時越難保持愉快，而這份愉快感的減少，又和孩子之後的成績較低有關。研究者特別指出，重要的不只是陪了幾次，而是家長在作業時間的感受是不是正向的。如果家長自己也有注意力方面的困擾，陪作業會更辛苦，需要更多支持。 Learning and Individual Differences，2026 年；Goulet、Ratelle 等人，加拿大魁北克 1,505 位家長的長期資料（DOI 10.1016/j.lindif.2026.102867） 九年級有六成多把會考當最大煩惱：滑手機，有時是累壞後的「下班」 調查發現，覺得壓力大或非常大的中小學生，三年內從 36% 升到 47%；不喜歡上學的比例也跨過四成。把會考列為最大煩惱之一的比例逐年級上升，到九年級是 64%。另一個發現是：53% 的孩子同意，比起和朋友出門，待在房間滑手機、追劇、打電動更快樂、更放鬆。心理師陳雪如提到，有些孩子在學校一直處於維持形象的「營業中」狀態，回家滑手機是耗能過度後的社交退縮；國中校長陳君武則觀察到，短影音的「立即滿足」和讀書需要的「延遲滿足」落差很大，讓孩子更辛苦。 親子天下 2026 國中小學生學習與生活調查（全台 651 所國中小、有效樣本 12,470 份），陳雅慧、吳和懋、王韻齡報導，2026 年 6 月發布 期中「重開機」：一次只改一個習慣，用獎勵代替懲罰 Saline 博士指出，學期過一半，很多孩子動機下滑、成績不如預期，這正是一起調整習慣的好時機。她的五個建議：一、先管好自己，挑孩子吃飽、清醒的時候談，談話控制在 20 分鐘內，準備好讓自己冷靜的退路；二、和孩子一起訂目標，多說「我們」少說「你」，各提兩個想改的習慣，從重疊的那個開始；三、把例行流程設計得簡單具體，用鬧鐘或清單當開始寫作業的提示；四、用獎勵代替懲罰，懲罰教不出技能，還會拉開親子距離，例如先完成作業就能多換一點螢幕時間，「先做該做的，再做想做的」；五、預期孩子會反彈，事先準備替代方案，再小的進步都值得慶祝。 CHADD《Attention》雜誌，2024 年 2 月，臨床心理師 Sharon Saline（Psy.D.）">
+  <a href="2026-11-23/">
+    <time datetime="2026-11-23">11 月 23 日（一）</time>
+    <p class="ref-text">今晚只做一件事：孩子坐下來寫功課時，你只負責讓氣氛輕鬆——帶一杯飲料或一盤水果過去，說一句「辛苦了」就離開，不檢查、不問進度。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="手機/3C|溝通" data-search="2026-11-22 2026 年 11 月 22 日（日） 11 月 22 日（日） 今天 4 則的共同主題：規則能不能被接受，關鍵在「家裡那條說話的管道還通不通」——先讓孩子願意開口，再談手機和讀書。 今晚只做一件事：找一個孩子心情還不錯、手上沒在滑的時刻，問一句關於他喜歡的東西的話（「你最近在玩的那個遊戲，哪裡最好玩？」），聽他講完，不接任何「那你功課呢」。 手機/3C 溝通 ADHD 青少年和爸媽之間，最先變少的常常是「願意開口說」 研究者把青少年分成三組：沒有 ADHD、有 ADHD 但未用藥、有 ADHD 且穩定治療三個月以上，比較他們和爸媽的關係。結果有點出乎意料：三組在「關係好不好」「衝突多不多」上差不多，真正有差別的是「開放溝通」——未接受治療的 ADHD 青少年，比較少主動跟爸媽說心裡話；有治療的那組則和一般青少年差不多。另外，不論有沒有 ADHD，網路成癮程度越高，和爸媽的負向互動也越多。換句話說，關係不一定壞了，但「說話的管道」可能先變窄了。 Frontiers in Psychology，2026 年 5 月；Özaslan 等人，土耳其 155 位 12 到 18 歲青少年（DOI 10.3389/fpsyg.2026.1761478） 吵架那天大家都不好受，但隔天很多爸媽會悄悄「修補」 研究請 13 到 17 歲的青少年和爸媽每天記錄心情和有沒有起衝突。結果發現：起衝突的那天，親子雙方的好心情都變少、壞心情都變多，而且親子之間的情緒會互相傳染。有趣的是，當孩子某天心情特別差，隔天家長回報的衝突反而比較少——研究者推測，很多爸媽看到孩子難過，隔天會主動放軟、想辦法把氣氛修回來。這提醒我們：一次吵架不會毀掉關係，隔天的修補才是關鍵。 Emotion（美國心理學會期刊），2026 年；Keskin 等人，171 對親子連續 14 到 21 天寫每日日記（PMID 41490302） 沒收手機就鬧革命？先好奇、再管制的「降溫溝通術」 林醫師形容青春期大腦是「油門踩到底、煞車還沒裝好」的跑車：獎勵系統很早就很活躍，負責克制的前額葉要到二十幾歲才成熟。對很多孩子來說，螢幕提供了現實裡缺少的控制感、成就感、歸屬感，也是壓力大時的避難所。他提出三個心法：一、先好奇再管制，第一句不要說「你又在滑」，改問「你在看什麼？這個很好笑嗎？」；二、在平靜的時候一起談規則，而不是在爆炸當下硬講，規則包含時段、不能用的場合、違規後果，並一起寫下來貼著；三、在現實生活中幫孩子「搭舞台」，從最小的事肯定他，並增加打球、桌遊等實體活動。如果背後有焦慮、憂鬱或注意力的困擾，也建議找專業一起處理。 捷思身心醫學診所，林靖書醫師，2026 年 7 月 3 日 手機放桌上「不看」也會分心：讀書時讓手機離開房間 很多孩子會說「我邊讀邊回訊息也可以」，但專家指出，沒有人真的擅長多工，而注意力困難的孩子往往更不擅長，卻常以為自己很會。每次被訊息打斷，回到題目都需要一段「重新進入狀況」的時間，累積起來就是作業越寫越久、想得越淺。文章引用一項 2017 年研究：大學生把手機放在另一個房間，認知測驗表現比把手機靜音、蓋在桌上或放在包包裡更好，即使他們自覺沒在想手機。建議的做法不是全面禁止，而是跟孩子說明「手機離開，作業會比較快寫完，自由時間反而更多」，並安排固定的手機休息時間，休息時離開書桌去看，時間到再回來。 Child Mind Institute，撰文 Rachel Ehmke，臨床專家：神經心理師 Matthew Cruger 博士">
+  <a href="2026-11-22/">
+    <time datetime="2026-11-22">11 月 22 日（日）</time>
+    <p class="ref-text">今晚只做一件事：找一個孩子心情還不錯、手上沒在滑的時刻，問一句關於他喜歡的東西的話（「你最近在玩的那個遊戲，哪裡最好玩？」），聽他講完，不接任何「那你功課呢」。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="手機/3C|情緒|溝通|動機" data-search="2026-11-21 2026 年 11 月 21 日（六） 11 月 21 日（六） 今天 4 則的共同主題：孩子看起來「不努力、不在乎」，很多時候其實是「卡住了」——當偵探找出卡在哪一步，比當法官判他懶惰更有用。 今晚只做一件事：把「你怎麼還不讀？」換成一句好奇的問題——「今天最卡的是哪一科、卡在哪一步？」聽完先說「原來如此」，不急著給建議，也不追加要求。 手機/3C 情緒 溝通 動機 孩子「不努力」？其實可能是四個環節中的某一個卡住了 作者說，「把事情做完」不是單一能力，而是四個環節：有興趣（動機）、開始、持續、收尾，後三個都很吃執行功能。孩子可能很想考好，卻還是卡在「開始」這一步。ADHD 的大腦對遙遠的獎勵比較「無感」，幾週後的考試很難轉換成「現在就讀」的拉力，這不是價值觀問題。她建議把「我的孩子不在乎」改成「這件事對他特別難，有一個技能需要練」，衝突溫度會下降。實際做法包括：把起步縮到最小（「先讀 5 分鐘」）、讓孩子說出逃避背後的感覺（「我好煩」「我很怕」）、把任務綁在固定時間點、定清楚的結束點、做完一小段立刻有小獎勵、10 分鐘專注加休息，以及教孩子「分心了就輕輕拉回來」，而不是苛責自己。 ADDitude，心理健康諮商師 Debbie Bolger（LMHC），2026 年 10 月 21 日更新 社群媒體用到失控，接下來一年注意力症狀可能更明顯 研究者比較同一個孩子在不同年份的變化，發現：某一年「問題性社群使用」（想停停不下來、影響生活）比平常高，下一年家長觀察到的注意力不足、過動症狀也跟著變高；反過來，注意力症狀並不能可靠地預測之後的問題性使用。這個關聯在男孩身上明顯，女孩則不顯著。重點不是「用了多久」，而是「用到失控的程度」。 JAMA Network Open，2026 年，分析美國 ABCD 長期追蹤研究 11,286 位青少年的逐年資料 與其處罰，不如當「偵探」：犯錯後一起找原因、訂下次的計畫 主持人分享她常用的「第二次才有後果」（Second Strike Consequences）做法：孩子第一次出狀況時，家長少當法官、多當偵探，陪孩子回顧發生了什麼、是哪個 ADHD 相關的困難卡住了（忘記、停不下來、時間感差），一起擬一個具體的下次計畫，並事先講好：如果同樣的事再發生，會有什麼公平、可預期的後果。她認為單純處罰教不會孩子缺少的執行功能，只會累積羞愧和權力拉扯；目標不是取消界線，而是讓孩子學會怎麼做對。 Podcast《Parenting ADHD with Annie Adjan》，2026 年 11 月 13 日，主持人為 ADHD 親職教練 國三孩子讀書發呆、一點小事就爆炸？可能是焦慮超載 許維堅醫師觀察到，會考前因頭痛、胃痛、易怒、失眠來看診的國三生明顯增加。孩子坐在書桌前發呆、對家長發脾氣，常被當成叛逆或態度不好，但其實可能是壓力超過負荷、大腦啟動警報，前額葉更難好好思考。這時家長若加強監督或說教，只會火上加油。他提出「三不三要」：不說教、不監督（不頻繁問「讀完了沒」）、不比較；要關心生活細節（「辛苦了」「要不要休息？」）、要陪孩子規律作息睡飽、要每天練習 10 到 15 分鐘腹式呼吸或伸展。家長的情緒，就是孩子備考環境的天氣。 健康醫療網，2026 年 4 月 29 日；受訪：衛生福利部草屯療養院兒童青少年精神科主任許維堅醫師">
+  <a href="2026-11-21/">
+    <time datetime="2026-11-21">11 月 21 日（六）</time>
+    <p class="ref-text">今晚只做一件事：把「你怎麼還不讀？」換成一句好奇的問題——「今天最卡的是哪一科、卡在哪一步？」聽完先說「原來如此」，不急著給建議，也不追加要求。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="手機/3C|情緒|動機|會考|睡眠" data-search="2026-11-20 2026 年 11 月 20 日（五） 11 月 20 日（五） 今天 4 則的共同主題：與其和手機「搶人」，不如在現實生活裡幫孩子累積成就感、連結與穩定的節奏，衝突自然會少一些。 今晚只做一件事：「捕捉一個好瞬間」。不提讀書、不提手機，只要看到孩子做了一件小小的好事（主動放下手機、倒水、跟您說一句話），就走過去具體說一句：「我看到你剛剛＿＿，謝謝你。」說完就離開，不加「如果你每天都這樣就好了」。 手機/3C 情緒 動機 會考 睡眠 比起禁止手機，更要在現實裡找回成就感 馬大元醫師說，大腦是「獎勵導向」的器官，電玩和短影音能在最短時間給最強的回饋；前額葉發展較慢的孩子，對未來、目標和代價比較難有感覺，自然會倒向最容易快樂的地方。當孩子在現實中沒有成就感，手機就成了避風港。所以家長要爭取的不是「禁止手機」，而是在生活中創造比手機更有成就感的真實經驗。他的核心是「揚長需及時，補短永不遲」：先放下自己的焦慮，不要每天拿放大鏡看孩子沒做好的地方，改成「捕捉好的瞬間」給予肯定；讀書動力則常從孩子有興趣的領域長出來，例如想學剪輯，就會自己去學軟體與鏡頭。 親子天下，精神科醫師馬大元線上講座 QA 摘錄，2026 年 11 月 電玩停不下來，和家庭衝突、學校投入、正向朋友有關 研究發現，有 ADHD 的孩子，電玩成癮問卷分數隨時間明顯較高。在九個可能的心理社會因素中，有三個是重要的「中間路徑」：和正向同儕一起參與活動的程度、對學校的投入感，以及家庭衝突。也就是說，家裡吵得越兇、在學校和朋友之間越找不到位置，孩子越可能把電玩當成唯一的去處。作者建議，強化同儕連結和改善家庭氣氛，可能是預防的著力點。 Frontiers in Psychiatry，2026 年，分析美國 ABCD 長期追蹤研究約 7,260 位青少年三年的資料 半夜偷玩手機？先看時段、睡眠和情緒，再談規則 研究發現，國中生深夜上網，常和睡眠品質差、憂鬱症狀較多、幸福感較低同時出現。醫師提醒，看到孩子用很久，別急著斷定成癮而全面禁止，要先看他在什麼時段用、睡得好不好、心情如何；半夜上網可能是情緒出口，也可能是白天被管太嚴只好躲在被窩偷玩。職能治療師分享案例：一位青少年因為晚餐後要做家事就被全面禁玩，結果乾脆熬夜打遊戲；後來雙方協議「做完家事後的空檔可以玩，時間到準時睡」，情況才改善。若孩子持續失眠、功能下降、情緒惡化或有自傷想法，應儘早找兒童青少年精神科。 健康醫療網，2026 年 10 月 30 日；受訪：臺中榮民總醫院精神部劉珈倩醫師、宋依霖職能治療師 會考衝刺的「三度」：穩度、效度、溫度 陪過許多國三生的吳昌諭主任認為，最後拉開差距的不是天份，而是三件事。穩度：放學後的時間才是關鍵，作息穩定、行程不要塞滿，每週留一段緩衝時間補洞、喘口氣。效度：不要「忙著感動自己」，主軸是「弱科先止血、錯題要回收、基本題不失分」，用「完成幾份卷、幾次錯題回收」來檢核，而不是坐滿幾小時。溫度：家長要當「輔助駕駛」不是「代駕」，看到模考成績先緩和自己的焦慮，一句話可能是補給，也可能是地雷。 翻轉教育（親子天下），國中教師吳昌諭專欄，2026 年 2 月 3 日">
+  <a href="2026-11-20/">
+    <time datetime="2026-11-20">11 月 20 日（五）</time>
+    <p class="ref-text">今晚只做一件事：「捕捉一個好瞬間」。不提讀書、不提手機，只要看到孩子做了一件小小的好事（主動放下手機、倒水、跟您說一句話），就走過去具體說一句：「我看到你剛剛＿＿，謝謝你。」說完就離開，不加「如果你每天都這樣就好了」。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="手機/3C|溝通|讀書方法|動機|會考" data-search="2026-11-19 2026 年 11 月 19 日（四） 11 月 19 日（四） 今天 4 則的共同主題：讓規則和工具去當「壞人」，把停下螢幕、開始讀書的時刻事先安排好，家長就能少吵架、多陪伴。 今晚先和孩子約好一個「停下來之後要做的愉快小事」（例如一起吃點心或出門走 10 分鐘），時間到前 10 分鐘、5 分鐘各走到孩子身邊輕聲提醒一次；孩子真的停下來時，具體說一句：「時間到你就關掉了，這不容易，你做到了。」 手機/3C 溝通 讀書方法 動機 會考 PAUSE 五步驟：讓螢幕時間少一點拉扯 白皮書指出，App 和影音平台常用自動播放、無限滑動等設計讓人停不下來，ADHD 孩子在專注、獎賞感受和轉換活動上本來就比較吃力，所以更難關掉。在他們 2026 年的家長調查中，ADHD 孩子的家長說「幾乎每次都很難停下來」的比例，接近其他家長的三倍。建議用 PAUSE 五步驟：事先訂好界線並用裝置內建功能自動執行、預先安排轉換、了解螢幕在幫孩子做什麼、設立無螢幕的時段與空間、家長自己以身作則；而且一次只挑一個最做得到的開始。 Understood.org 與美國兒科醫學會（AAP）合作白皮書，2026 年 11 月 16 日發布 結合動機式晤談的親子行為治療，三年後的追蹤 STAND 是專為 ADHD 青少年設計的親子共同治療，結合動機式晤談，練習組織、時間管理與規劃，也處理親子衝突。研究隨機分派 278 位 11 到 17 歲的青少年，追蹤約三年。整體來看，和一般治療差不多；但由有證照的治療師帶領時，家長評的過動衝動、組織規劃能力，以及青少年自己評的親子衝突，都改善得比較多。重點在於：尊重孩子的自主、用討論代替說教，搭配具體的規劃技巧。 Journal of the American Academy of Child &amp; Adolescent Psychiatry（JAACAP），Sibley 等人，2024 年 10 月線上刊出（2025 年第 64 卷第 10 期） 孩子沉迷網路，常常是「果」不是「因」 兩位精神科醫師提醒，不要急著替孩子貼上「網路成癮」標籤。過度上網常常是一個訊號，背後可能是課業挫折、人際壓力或焦慮低落，網路成了逃避和取得安慰的地方。家長越焦慮、管越緊，孩子可能越疏離，形成惡性循環。比起單看時數，更該關心孩子在網路上做什麼，以及有沒有影響睡眠；把上網裝置放在客廳等公共空間，也能讓網路成為家人可以聊的話題。 信誼好好育兒，2026 年 2 月；諮詢：臺大醫院精神醫學部林煜軒醫師、臺北市立聯合醫院仁愛院區兒童青少年精神科李宛臻醫師 大考複習：先列範圍，再從考試日往回排 對 ADHD 學生來說，「把讀書這件事組織起來」常比讀書本身更難。作者建議：先把要考的具體範圍寫在紙上；再從考試日期往回排，把內容拆成小份量，排進固定的時段，並預留緩衝；每隔一段時間安排一天「進度檢查日」，不排新進度，落後就補、沒落後就當作獎勵；一天輪流讀兩到三科，讓腦袋保持新鮮；也讓孩子用自己有興趣的方式做讀書工具，例如畫圖、編成歌。 ADDitude，Leslie Josel（學生組織與學習規劃教練），2025 年 5 月更新">
+  <a href="2026-11-19/">
+    <time datetime="2026-11-19">11 月 19 日（四）</time>
+    <p class="ref-text">今晚先和孩子約好一個「停下來之後要做的愉快小事」（例如一起吃點心或出門走 10 分鐘），時間到前 10 分鐘、5 分鐘各走到孩子身邊輕聲提醒一次；孩子真的停下來時，具體說一句：「時間到你就關掉了，這不容易，你做到了。」</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="手機/3C|情緒|溝通|動機|會考|睡眠" data-search="2026-11-18 2026 年 11 月 18 日（三） 11 月 18 日（三） 今天 4 則的共同主題：升學壓力下，孩子常常不是不想努力，而是「開始不了」；家長從「管理者」換成「協同作戰的隊友」，把第一步拆得夠小、讓孩子自己選，衝突會少很多。 今晚不說「你要好好讀書」，只陪孩子約一個超小的「暖機動作」（例如翻開講義、看懂一題就好），讓他自己選做哪一題、幾點開始；做到了就具體說一句「你有開始，這很不容易」。 手機/3C 情緒 溝通 動機 會考 睡眠 「我只是希望他為自己努力一次」：國三升學期的 4 個支架 作者描述很多家長的心痛：期待已經降到很低，孩子在模考時依然趴睡、像關機一樣。醫師解釋，這常是執行功能的「任務啟動困難」加上「時間盲」——知道要做卻踩不到油門；手機則是最容易打開的逃生門。文章建議從「單向要求」轉為「協同作戰」：①建立極低門檻的啟動儀式（回家先翻開講義、看懂一題）；②用白板或行事曆把考試範圍拆成每天看得見的「破關任務」；③把「沒收手機」升級為「睡眠與學習保護線」，睡前 30–60 分鐘關螢幕、設備離開臥室；④若作息崩潰、情緒或自我價值明顯惡化、親子對話全面中斷，就該找專業協助，若有自傷念頭請立即求助（1925 安心專線）。 方格子〈悅安・診間筆記〉，悅安身心診所 精神科醫師 瑀安（筆名），2026 年 4 月 「支持我，我會做得更好」：不控制的陪伴，讓孩子作業更撐得住 研究以「自我決定理論」為基礎，比較家長參與作業的方式。結果發現，當家長的參與是「支持自主」——給選擇、說明理由、理解孩子感受，而不是催促、施壓、控制——孩子比較會安排時間、比較能堅持把作業寫完、也比較不容易分心；而這些自我調節能力，正是串起「家長支持」和「作業完成」的關鍵。白話說：一樣是關心作業，用「陪」的比用「管」的更能養出孩子自己的讀書能力。 School Mental Health，2026 年 2 月，Papa 等人，橫斷面研究（義大利 226 個家庭，孩子 10–14 歲） 睡好一點，心情也會好一點：ADHD 青少年的睡眠行為治療 RCT 研究找來 92 位有睡眠困擾的 ADHD 青少年（平均約 14 歲），一半在原本治療之外加上名為 SIESTA 的認知行為睡眠衛生課程。結果加課的組別在「睡眠習慣」、「長期睡不夠的感覺」和「睡眠相關的問題行為」都改善得比較多，憂鬱症狀也下降較多；睡眠習慣的進步在 4 個月後仍維持。研究者提醒，要維持長期效果，可能需要定期「補強」。對升學期的孩子來說，顧好睡眠是情緒和讀書效率的地基。 European Child &amp; Adolescent Psychiatry，2025 年 11 月線上發表，Keuppens 等人（比利時 KU Leuven），隨機對照試驗 孩子下線時大爆炸，常常不是遊戲本身的問題 來賓長期治療青少年玩家，許多是神經多樣性的孩子。他認為遊戲對這些孩子特別有吸引力，因為在遊戲裡「努力一定有回報」，規則公平、可預測，現實生活很少如此。判斷是否有問題，重點不是時數，而是生活其他部分是否還完整：朋友、課業、其他興趣都還在，通常就還好；若整個世界縮到只剩螢幕，才需要更多關注。他也提醒，要孩子下線時的崩潰，常常是因為還沒存檔、劇情卡在一半，或遊戲正在滿足他某種沒說出口的情緒需求，先弄清楚是哪一種，比盯著螢幕時間更重要。 Podcast《Beautifully Complex》第 377 集〈Parenting a Gamer〉，來賓為臨床社工師 Andrew Fishman（LCSW，《Parenting a Gamer》作者），2026 年 9 月">
+  <a href="2026-11-18/">
+    <time datetime="2026-11-18">11 月 18 日（三）</time>
+    <p class="ref-text">今晚不說「你要好好讀書」，只陪孩子約一個超小的「暖機動作」（例如翻開講義、看懂一題就好），讓他自己選做哪一題、幾點開始；做到了就具體說一句「你有開始，這很不容易」。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="手機/3C|情緒|溝通|讀書方法|睡眠|運動" data-search="2026-11-17 2026 年 11 月 17 日（二） 11 月 17 日（二） 今天 4 則的共同主題：孩子放不下手機、坐不下來讀書，常常不是故意作對，而是大腦「卡住」了；與其硬拉，不如幫他鋪一段好下的台階。 今晚在孩子要放下手機前，先約好一個 5 分鐘的「下台階活動」（例如一起投幾顆球、聽一首歌伸展），結束螢幕後直接接上，不說教、不追問剛剛玩了多久。 手機/3C 情緒 溝通 讀書方法 睡眠 運動 關掉螢幕就爆炸？先幫大腦「降速」再轉換 作者觀察到，很多青少年在被要求停止遊戲或短影音的那一刻就大吼、摔門，道歉後下次照樣發生。她認為這不只是叛逆，而是大腦從高刺激突然被切斷的反應，ADHD 孩子感受更強烈。建議包括：用會變色的計時器或倒數，讓時間「看得見」；關掉螢幕後接一個短、好玩、會動身體的真實活動；用聽歌、伸展、洗把臉當作「冷卻橋」；在孩子平靜時一起討論「怎樣停下來比較不會那麼生氣」；每週安排一天全家做別的事；以及父母自己也示範放下手機。 ADDitude，臨床心理師 Leigh Rust（Psy.D.），〈7 Ways to Parent in the Age of Brain Rot〉，2025 年 12 月 睡不好、執行功能弱，會讓網路越用越停不下來；運動有保護作用 研究發現，有 ADHD 症狀的學生比較容易出現網路成癮症狀，而這條路有一部分是透過「失眠」和「執行功能困難」串起來的：睡不好、計畫和自我控制變弱，就更難從網路抽身。有中等或高度身體活動習慣的學生，網路成癮症狀明顯較少。換句話說，顧好睡眠和規律運動，可能是減少沉迷的間接但實在的幫手。 Frontiers in Psychiatry，2026 年 2 月，Liu 等人，橫斷面調查（中國湖南 6 所大學，1,925 名大學生） 「叫他放下手機就像要他的命」：先修關係，再談規則 節目從一封高一家長的投書談起：孩子手機不離手、成績下滑、一被要求放下就咆哮摔門。來賓提醒，真正能自己發展出自律的孩子很少，連大人都常一滑就過了一兩個小時，所以不必責怪自己當初「太信任孩子」。比起再多的嘮叨，更關鍵的是讓孩子自己「覺察」到沉迷的樣子，並看見他可能在用手機掩飾的慌張、孤單或挫折。孩子的厭煩表情，也可以換個角度看成求救訊號；青少年的大腦可塑性很高，關係是可以修復的。 親子天下 YouTube【家庭裡的手機戰爭】特別企劃 EP02，邀請臨床心理師回應家長投書 不是懶，是「卡住了」：認識 ADHD 的啟動困難 很多 ADHD 的人都有這種經驗：明明想做、也知道怎麼做，卻在任務面前完全動不了，最後拿起手機逃開，接著又陷入自責。心理師說明，這是拖延、時間管理、啟動困難加上焦慮撞在一起的結果。第一步是放下羞愧感，因為自責只會讓人更卡。實用方法有兩個：「身體陪伴」（有人在同一個空間做自己的事，幾乎對每個人都有幫助），以及番茄鐘（先做 25 分鐘就好，降低開始的門檻）。 Child Mind Institute，〈What Is ADHD Paralysis?〉，臨床專家 Larisa Litvinov 博士（ADHD 與行為障礙中心資深心理師）">
+  <a href="2026-11-17/">
+    <time datetime="2026-11-17">11 月 17 日（二）</time>
+    <p class="ref-text">今晚在孩子要放下手機前，先約好一個 5 分鐘的「下台階活動」（例如一起投幾顆球、聽一首歌伸展），結束螢幕後直接接上，不說教、不追問剛剛玩了多久。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="手機/3C|讀書方法|會考|運動" data-search="2026-11-16 2026 年 11 月 16 日（一） 11 月 16 日（一） 今天 4 則的共同主題：讓孩子「動起來」學習，不論是動身體、動手寫題、還是一起動手訂規則；另外提醒會考應考服務要提早準備文件。 今晚請孩子當一次小老師，用三分鐘教您今天學到的一個重點，您只當好奇的學生、多問一句「然後呢？」，不糾正、不考試。 手機/3C 讀書方法 會考 運動 運動對專注力有幫助，而且有「最低有效量」 整理 40 篇隨機對照試驗後發現，規律運動能改善 ADHD 孩子的執行功能，包括工作記憶、抑制衝動和轉換彈性。身心類運動（如太極、瑜伽）對工作記憶最有幫助，對打類運動（如跆拳道、拳擊）對抑制衝動和轉換彈性效果最好。運動量和效果呈正相關，作者估計要累積到一定的每週運動量才看得到效果，大約相當於每週數小時的中等強度運動（依強度而異）。 Molecular Psychiatry，2026 年 11 月，Hou 等人，系統性回顧與網絡統合分析（40 篇隨機對照試驗，共 1,563 人） 智慧使用不上癮：和青少年一起訂 3C 規則 兒童青少年精神科醫師提醒，對青少年用負面指責規範手機，常常事倍功半又容易起衝突。比較好的做法是先確保睡眠、家庭時間和運動不被擠掉，再和孩子討論：做完該做的事後還剩多少自由時間？想拿來做哪些事？3C 和非 3C 活動各有什麼優缺點？規則要白紙黑字寫下來，結束前 5 到 10 分鐘先提醒，而且父母兩人要說法一致、前後一致。 台灣兒童青少年精神醫學會專欄，陳長聖醫師 讀書就像騎腳踏車，要自己踩上踏板 作者回想自己學生時期靠一遍遍抄課本讀書，花很多時間、效果卻有限。後來發現「拿知識去做點什麼」才讀得進去，提出四個策略：先找出哪幾科用一般方法讀不進去；多寫題目，用訂正來讀書；把自己當老師，不看課本講出重點、自己考自己；教別人。重點是讓注意力有事可做，而不是盯著課本發呆。 親子天下翻轉教育專欄，國小老師大坦誠（本身有 ADHD），2025 年 11 月 會考應考服務：延長作答時間要在報名時一併申請 領有身心障礙證明、經鑑輔會鑑定為身心障礙學生，或因重大傷病嚴重影響應試的考生，可以申請應考服務，例如延長作答時間 20 分鐘。必須在報名時提出，並各繳一份「身分證明文件」（如鑑輔會證明、醫院診斷證明正本）和「審查輔助證明文件」（如 IEP、在校輔導紀錄、心理衡鑑報告），再由考區審查小組決定。實際期限與表件以當年度考區簡章為準。 國中教育會考官方網站（國立臺灣師範大學心理與教育測驗研究發展中心），應考服務申請說明">
+  <a href="2026-11-16/">
+    <time datetime="2026-11-16">11 月 16 日（一）</time>
+    <p class="ref-text">今晚請孩子當一次小老師，用三分鐘教您今天學到的一個重點，您只當好奇的學生、多問一句「然後呢？」，不糾正、不考試。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="情緒|讀書方法|動機" data-search="2026-11-15 2026 年 11 月 15 日（日） 11 月 15 日（日） 今天 4 則的共同主題：孩子一直拖，常常不是懶，而是注意力和情緒卡住了；大人少催一點、多搭一點鷹架，孩子才有機會自己接手。 今晚只提醒一次，然後陪孩子把要做的事寫成一張小清單，問他「哪一項最容易先開始？」。孩子開始動手後，您就退開，不再追問進度。 情緒 讀書方法 動機 拖延和注意力有關，不只是態度問題 整理 11 篇研究後發現，ADHD 症狀越明顯，拖延通常越嚴重，其中「注意力不足」和拖延的關聯最穩定。作者認為背後可能有三個原因：執行功能（計畫、啟動、維持）比較吃力、情緒調節比較困難，以及動機系統對「遠在未來的回報」比較沒感覺。 Research in Developmental Disabilities，2026 年，系統性回顧（11 篇研究，共 2,788 人） 準高一生的同儕陪讀計畫：規劃能力進步，家長插手變少 研究讓剛升高中的 ADHD 學生每週和學長姐一起練習整理書包、使用聯絡簿或計畫本、規劃作業，另外安排 6 次家長課程。一年後，參加的學生比較會整理學習用品、更常用計畫本、更覺得課業是自己的事，家長需要幫忙課業的次數也減少了。研究者認為，把課業責任從家長慢慢交還給孩子，是這個階段很重要的一步。 Journal of Attention Disorders，2026 年 11 月，Margaret Sibley 等人，隨機對照試驗 幫青少年調節情緒的四個方法 ADHD 青少年的情緒常來得又快又強，和家人起衝突的機會也比較多。文章建議家長：和孩子一起列出在家、在學校都能用的「冷靜清單」；先傾聽和同理，不急著講道理或解決問題；顧好吃飯、睡眠和運動；大人自己示範怎麼冷靜。特別提醒：孩子吵到一半說要回房間冷靜，這其實是在練習調節情緒，不是不尊重。 CHADD《Attention》雜誌，Rosanna Breaux 博士（臨床心理學者），2020 年 每天催「快一點」，孩子還是一直拖？ 王意中心理師指出，拖延可能來自專注力不足、缺乏自律，也可能和親子關係有關。越是時時刻刻提醒，孩子越學不會自己管理時間。面對青少年，用分享代替命令，先把關係顧好，才比較找得到拖延的真正原因。 未來親子 Podcast EP44，臨床心理師王意中">
+  <a href="2026-11-15/">
+    <time datetime="2026-11-15">11 月 15 日（日）</time>
+    <p class="ref-text">今晚只提醒一次，然後陪孩子把要做的事寫成一張小清單，問他「哪一項最容易先開始？」。孩子開始動手後，您就退開，不再追問進度。</p>
+  </a>
+</li>
+<li class="quick-item" data-tags="動機|家長自我照顧" data-search="2026-11-14 2026 年 11 月 14 日（六） 11 月 14 日（六） 今天 4 則的共同主題：孩子嘴上說「無所謂」時，背後可能卡在哪裡，以及怎麼讓孩子參與決定。 把「你怎麼還沒寫？」換成「現在是哪裡卡住？怎樣會比較做得到？」，再讓孩子自己選一個今晚做得到的小目標。做到了，就具體說出您看到的那個動作。 動機 家長自我照顧 孩子說不在乎課業，怎麼培養動機 ADHD 青少年說「無所謂」，常常是覺得事情太多、不知道從哪開始，或怕追不上。獎勵和懲罰多半只有短期效果；讓孩子有選擇的空間、感覺自己做得到，並知道為什麼要做，比較能帶出自發的動機。 Podcast《Parent Your ADHD Child with Confidence!》，2026 年 9 月 青春期重視價值感與歸屬感 在地臨床心理師說明，ADHD 青少年負責自制的大腦區域成熟得比較晚，所以課業和 3C 自我管理容易卡關，自我評價也常偏低。文件提供「我訊息」和自我提醒工具等具體方法。 高雄市臨床心理師公會衛教 PDF（放在臺中市衛生局網站） 青少年和家長怎麼看藥物與非藥物治療 青少年比較在意治療後實際的感受，例如更專心、覺得疲倦，或擔心被貼標籤；家長比較在意就醫的阻礙和對醫療的信任。研究建議讓青少年本人參與治療決定，比較能持續下去。 BMC Psychiatry，2026 年 6 月 家長壓力從哪裡來 和家長壓力關係較大的，不是 ADHD 症狀本身，而是孩子日常生活受影響的程度，以及家庭整體互動的氣氛。改善家裡的互動方式，也可能讓家長自己輕鬆一些。 PLOS One，2026 年，泰國 Ramathibodi 醫院，127 個家庭">
+  <a href="2026-11-14/">
+    <time datetime="2026-11-14">11 月 14 日（六）</time>
+    <p class="ref-text">把「你怎麼還沒寫？」換成「現在是哪裡卡住？怎樣會比較做得到？」，再讓孩子自己選一個今晚做得到的小目標。做到了，就具體說出您看到的那個動作。</p>
+  </a>
+</li>
+  </ol>
+</section>
     <footer class="site-footer">
       <p>本站內容為家長參考資料彙整，不能取代醫師或心理專業人員的評估與建議。</p>
       <p>本頁內容由 Grok 協助蒐集整理（made by Grok）。</p>
     </footer>
   </main>
+  <script>
+(function () {
+  var search = document.getElementById("q");
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".tag-btn"));
+  var hero = document.getElementById("latest");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".issue-card"));
+  var refs = Array.prototype.slice.call(document.querySelectorAll(".quick-item"));
+  var quick = document.getElementById("quick-ref");
+  var meta = document.getElementById("result-meta");
+  var empty = document.getElementById("empty");
+  var archiveTitle = document.getElementById("archive-title");
+  var currentTag = "";
+
+  function norm(s) {
+    return (s || "").toLowerCase();
+  }
+
+  function match(el) {
+    var tags = (el.getAttribute("data-tags") || "").split("|");
+    var text = norm(el.getAttribute("data-search") || "");
+    var tagOk = !currentTag || tags.indexOf(currentTag) !== -1;
+    var query = norm(search && search.value).trim();
+    var qOk = !query || text.indexOf(query) !== -1;
+    return tagOk && qOk;
+  }
+
+  function apply() {
+    var query = norm(search && search.value).trim();
+    var filtering = currentTag !== "" || query !== "";
+    var visible = 0;
+
+    if (hero) hero.hidden = filtering;
+
+    cards.forEach(function (card) {
+      var isLatest = card.classList.contains("is-latest");
+      var ok = match(card);
+      var show = filtering ? ok : !isLatest;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    var refVisible = 0;
+    refs.forEach(function (li) {
+      var ok = filtering ? match(li) : true;
+      li.hidden = !ok;
+      if (ok) refVisible += 1;
+    });
+    if (quick) quick.hidden = filtering && refVisible === 0;
+
+    if (meta) {
+      if (!filtering) {
+        meta.textContent = "共 " + cards.length + " 期";
+      } else if (visible) {
+        meta.textContent = "找到 " + visible + " 期";
+      } else {
+        meta.textContent = "沒有符合的期數";
+      }
+    }
+    if (archiveTitle) {
+      archiveTitle.textContent = filtering ? "篩選結果" : "過去期數";
+    }
+    if (empty) empty.hidden = !filtering || visible > 0;
+  }
+
+  if (search) search.addEventListener("input", apply);
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      currentTag = btn.getAttribute("data-tag") || "";
+      buttons.forEach(function (other) {
+        var on = other === btn;
+        other.classList.toggle("is-active", on);
+        other.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
 </body>
 </html>

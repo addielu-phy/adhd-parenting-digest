@@ -70,6 +70,7 @@ a:focus-visible {
   margin: 0 auto;
   padding: 28px 0 72px;
 }
+.wrap-index { width: min(740px, calc(100% - 40px)); }
 
 .topbar {
   height: 6px;
@@ -78,6 +79,19 @@ a:focus-visible {
   top: 0;
   z-index: 10;
 }
+
+.crumb {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.crumb a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.crumb a:hover { color: var(--terracotta); }
+.crumb span { margin: 0 0.45em; opacity: 0.7; }
 
 .kicker {
   display: block;
@@ -248,7 +262,7 @@ a:focus-visible {
 }
 
 .summary { margin: 0; overflow-wrap: break-word; text-wrap: pretty; }
-.tonight p, .try p, .limit, .issue-card h2 { text-wrap: pretty; }
+.tonight p, .try p, .limit, .issue-card h2, .hero h2 { text-wrap: pretty; }
 
 .try {
   margin: 16px 0 0;
@@ -297,7 +311,203 @@ a:focus-visible {
 .site-footer p { margin: 0 0 8px; }
 .site-footer a { font-weight: 600; }
 
-/* Index */
+/* ---------- Index / 總覽 ---------- */
+.stat {
+  margin: -12px auto 28px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.hero {
+  display: block;
+  background: var(--tonight-bg);
+  border: 1px solid rgba(180, 81, 42, 0.18);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px 22px 22px;
+  margin-bottom: 28px;
+  text-decoration: none;
+  color: inherit;
+}
+.hero:hover { color: inherit; }
+@media (hover: hover) {
+  .hero { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .hero:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(80, 50, 20, 0.11);
+  }
+}
+.hero-badge {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: #FFFDF8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.hero .when {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--terracotta-dark);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 0.92rem;
+}
+.hero h2 {
+  margin: 0 0 14px;
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  font-size: clamp(1.2rem, 4.6vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.55;
+}
+.hero-tonight {
+  margin: 0 0 16px;
+  padding: 14px 16px 15px;
+  border-radius: 14px;
+  background: rgba(255, 252, 247, 0.72);
+  border-left: 3px solid var(--terracotta);
+}
+.hero-tonight p {
+  margin: 0;
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.75;
+}
+.hero-foot,
+.card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.item-count {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.hero .cta,
+.issue-card .cta {
+  color: var(--terracotta-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.toolbar {
+  margin: 8px 0 22px;
+}
+.search {
+  display: block;
+  position: relative;
+  margin-bottom: 14px;
+}
+.search svg {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 18px 10px 44px;
+  border: 1px solid rgba(90, 60, 30, 0.16);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  box-shadow: 0 4px 14px rgba(80, 50, 20, 0.04);
+}
+.search input::placeholder { color: #9A8B7C; }
+.search input:focus {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+  border-color: transparent;
+}
+
+.tag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid rgba(180, 81, 42, 0.22);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--terracotta-dark);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.tag-btn:hover { border-color: var(--terracotta); }
+.tag-btn.is-active {
+  background: var(--terracotta);
+  color: #FFFDF8;
+  border-color: var(--terracotta);
+}
+.tag-btn:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(180, 81, 42, 0.10);
+  color: var(--terracotta-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+.hero .tag { background: rgba(142, 58, 22, 0.12); }
+
+.archive-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin: 8px 0 14px;
+}
+.archive-head h2 {
+  margin: 0;
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.result-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
 .issue-list { display: grid; gap: 16px; }
 .issue-card {
   display: block;
@@ -326,26 +536,97 @@ a:focus-visible {
   font-size: 0.92rem;
 }
 .issue-card h2 {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   line-height: 1.55;
 }
-.issue-card .cta {
-  color: var(--terracotta-dark);
-  font-weight: 700;
-  font-size: 0.92rem;
+.issue-tonight {
+  margin: 0 0 14px;
+  padding: 12px 14px 13px;
+  border-radius: 14px;
+  background: var(--try-bg);
+  border-left: 3px solid var(--terracotta);
 }
+.issue-tonight p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
 .empty {
   text-align: center;
   color: var(--muted);
+  padding: 12px 8px 8px;
+}
+.empty[hidden],
+.hero[hidden],
+.issue-card[hidden],
+.quick-ref[hidden],
+.quick-ref li[hidden] { display: none; }
+
+.quick-ref {
+  margin-top: 40px;
+  padding-top: 8px;
+}
+.quick-ref h2 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.quick-lead {
+  margin: 0 auto 18px;
+  max-width: 28em;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.quick-ref ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.quick-ref li a {
+  display: grid;
+  grid-template-columns: 7.6em 1fr;
+  gap: 12px 16px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  align-items: start;
+}
+.quick-ref li a:hover { color: inherit; background: rgba(255, 252, 247, 0.7); }
+.quick-ref time {
+  color: var(--terracotta);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+  padding-top: 0.15em;
+}
+.quick-ref .ref-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .quick-ref li a {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
 }
 
 @media (min-width: 720px) {
   .wrap { padding: 44px 0 88px; }
   body { font-size: 18px; }
-  .card, .tonight, .issue-card { padding: 28px 28px 26px; }
+  .card, .tonight, .issue-card, .hero { padding: 28px 28px 26px; }
   .card h2 { font-size: 1.4rem; }
 }
 </style>
@@ -354,6 +635,9 @@ a:focus-visible {
 <body>
   <div class="topbar" aria-hidden="true"></div>
   <main class="wrap">
+    <nav class="crumb" aria-label="麵包屑">
+      <a href="../">總覽</a><span aria-hidden="true">／</span>本期
+    </nav>
     <header>
       <span class="kicker">ADHD 青少年親子精選</span>
       <div class="rule" aria-hidden="true"><span></span></div>
