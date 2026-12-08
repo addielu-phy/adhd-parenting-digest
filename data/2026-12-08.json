@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-08",
+  "summary": "今天 5 則談的是，陪孩子準備會考時，怎麼少一點批評，多看見孩子做得到的一小段，也給彼此一點喘息的空間。研究也提醒，症狀和家裡的衝突會互相影響，這不是哪一方的錯。",
+  "tonight_one_thing": "今晚只試一件事：如果看見孩子自己把手機放遠、坐下來開始寫，就說一句「我看到你剛剛把手機放遠，自己開始寫了」，說完就走開，先不接「但是」。",
+  "items": [
+    {
+      "title": "家長的批評和孩子的症狀走向有什麼關係？",
+      "source": "Journal of Abnormal Psychology，2016 年 125 卷 2 期，頁 182-195，Musser、Karalunas、Dieckmann、Peris、Nigg，〈Attention-Deficit/Hyperactivity Disorder Developmental Trajectories related to Parental Expressed Emotion〉，DOI 10.1037/abn0000097",
+      "credibility": "同儕審查研究（觀察性追蹤）",
+      "limitation": "研究對象是 7 到 13 歲的孩子，不能直接套用到準備會考的孩子。有兩次家長錄音的樣本不足以可靠判斷影響方向，無法確定是批評影響症狀，還是症狀讓家長更容易批評。",
+      "summary": "研究追蹤了 388 位有 ADHD 的孩子和 127 位對照組孩子。家長評定過動症狀持續偏高的孩子，其家長在兩次錄音中都被評為高度批評的比例是 34.6%，比其他有 ADHD 的孩子高。這個關聯在把對立反抗症狀納入考量後仍然存在。",
+      "try_tonight": "看到孩子卡在題目上時，先說出一個你看見的動作，例如「我看到你有回去重讀題目」。說完停一下，讓孩子接著做手上的事。",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4747055/"
+    },
+    {
+      "title": "孩子近來更難專心，家裡也更容易起衝突嗎？",
+      "source": "JAACAP Open，2025 年 3 卷 4 期，頁 899-910，Saulsbury、Gligorovic、Shaw、Norman 等人（美國國家衛生研究院），〈A Large-Scale Examination of Attention-Deficit/Hyperactivity Disorder Behaviors and Family Functioning Over Time Using Random-Intercept Cross-Lagged Panel Modeling〉，DOI 10.1016/j.jaacop.2024.10.007",
+      "credibility": "同儕審查研究（美國 ABCD 大型追蹤資料）",
+      "limitation": "這是用問卷蒐集的觀察性資料，效果量很小，無法證明因果。孩子約 9 到 13 歲，進入青春期後，這些關聯可能改變。",
+      "summary": "研究分析了 7,425 位孩子的四波資料。同一個孩子的 ADHD 相關行為變多後，接下來家裡的衝突略有增加，家長也較難掌握孩子在哪裡、正在做什麼。研究沒有發現家庭衝突先增加後，孩子的 ADHD 相關行為會明顯變多。只看符合 ADHD 診斷的 1,315 位孩子，結果也相似。",
+      "try_tonight": "如果剛為了讀書起爭執，先讓彼此喘口氣。等情緒平穩些，再問孩子「剛才哪一步最難？我們可以怎麼讓它容易一點？」",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684467/"
+    },
+    {
+      "title": "家長談起孩子時的情緒，和哪些症狀有關？",
+      "source": "Research on Child and Adolescent Psychopathology，2024 年 52 卷 11 期，頁 1663-1676，Selah、Gustafsson、Peris、Karalunas、Nigg 等人，〈Associations between Computationally Derived Parent Emotional Sentiment Scores and Child ADHD and ODD Over Time〉，DOI 10.1007/s10802-024-01217-6",
+      "credibility": "同儕審查研究（觀察性追蹤）",
+      "limitation": "研究對象是 7 到 13 歲的孩子，觀察結果無法證明因果。電腦評分是新方法，家長談孩子的五分鐘錄音也只反映家中互動的一小部分。",
+      "summary": "研究分析了 810 位孩子的家長錄音，發現電腦評出的負向情緒分數，和研究人員人工評定的批評有中度相關。兩種評分都和 ADHD 症狀及對立反抗症狀有關。追蹤期間，家長的負向情緒分數逐漸升高，之後孩子的對立反抗症狀也跟著增加。至於和 ADHD 症狀的關聯，爸爸和媽媽的結果有所不同。",
+      "try_tonight": "想說「你每次都拖到最後」時，試著把話拉回眼前，問孩子「今晚這一科，你想先從哪一題開始？」",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11563854/"
+    },
+    {
+      "title": "孩子做得到的一小段，值得停一下看看",
+      "source": "方格子，【悅安・診間筆記】〈孩子努力十次，為什麼你只記得他卡住的那一次？談 ADHD 教養裡的貝勃定律與成功經驗拆解法〉，悅安身心診所身心科醫師（筆名瑀安），2026 年 6 月 4 日",
+      "credibility": "醫師或專家文章",
+      "summary": "孩子能不能把一件事做起來，可能受睡眠、情緒、環境和任務難度影響。文章建議，除了回頭看哪裡卡住，也可以看看順利的那一次是怎麼做到的，例如孩子先把手機放遠，或先寫比較簡單的題目。看見這些做法時，家裡原有的規則仍可照常。這是醫師分享的衛教做法，文章裡偏年幼的例子可以換成孩子備考時熟悉的情境。",
+      "try_tonight": "如果孩子順利開始寫題目，等一小段告一段落，再問「剛剛是什麼讓你比較容易開始？」讓孩子用自己的話說出做法。",
+      "link": "https://vocus.cc/article/6a216d3cfd89780001be5dd8",
+      "limitation": "這是醫師的衛教經驗分享，不是研究結果；文中例子偏小學生，對國三生要換成不像在哄小孩的說法。"
+    },
+    {
+      "title": "快吵起來時，先停一下再一起想辦法",
+      "source": "ADDitude，Sharon Saline 臨床心理師，〈Stop Fighting with Your Teen: 5 Transformative Strategies〉，2026 年 8 月 21 日更新，內容來自 2018 年 9 月的線上講座",
+      "credibility": "醫師或專家文章",
+      "summary": "文章建議，情緒上來時先暫停，等彼此冷靜後再聽孩子的看法、一起訂目標。說好的規則盡量一致，也主動留意孩子正在努力的地方。作者建議，每留意到一件讓您不滿意的事，也試著留意三件做得好的事。這是作者的臨床建議，研究出處原文未提供。",
+      "try_tonight": "如果孩子照約定把手機放到一旁，可以簡短說一句「謝謝你有照我們說好的，把手機先放旁邊」。",
+      "link": "https://www.additudemag.com/helping-teens-with-adhd-executive-function-delay/",
+      "limitation": "「一負三正」是作者的臨床建議，文章沒有附研究出處。"
+    }
+  ],
+  "tags": [
+    "親子衝突",
+    "溝通",
+    "動機"
+  ]
+}
